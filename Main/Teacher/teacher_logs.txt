@@ -1,0 +1,34 @@
+[2025-09-21 15:26:21] User: 160 | Mark all present | Date: 2025-09-23, Students: 21
+[2025-09-21 15:26:43] User: 160 | Attendance marked | Student: 1, Status: absent, Date: 2025-09-23
+[2025-09-21 15:26:44] User: 160 | Attendance marked | Student: 2, Status: present, Date: 2025-09-23
+[2025-09-21 15:26:45] User: 160 | Attendance marked | Student: 2, Status: late, Date: 2025-09-23
+[2025-09-21 15:27:02] User: 160 | Announcement posted | Title: Testing
+[2025-09-21 15:27:33] User: 160 | Subject request submitted | Course: MCA, Subject: Advanced Data Structures
+[2025-09-21 15:27:43] User: 160 | Subject request cancelled | Request ID: 2
+[2025-09-21 15:27:53] User: 160 | Subject request submitted | Course: MCA, Subject: Advanced Data Structures
+[2025-09-21 15:30:40] User: 160 | Mark all present | Date: 2025-09-21, Students: 21
+[2025-09-21 15:33:16] User: 160 | Fee details updated | Fee ID: 1, Amount: 50000, Status: paid
+[2025-09-21 15:33:23] User: 160 | Fee details updated | Fee ID: 1, Amount: 50000, Status: paid
+[2025-09-21 15:35:21] User: 160 | Fee status updated | Fee ID: 1, Status: unpaid
+[2025-09-21 15:35:28] User: 160 | Fee details updated | Fee ID: 1, Amount: 50000, Status: paid
+[2025-09-21 15:36:10] User: 160 | Fee status updated | Fee ID: 19, Status: paid
+[2025-09-21 15:36:50] User: 160 | Fee status updated | Fee ID: 1, Status: unpaid
+[2025-09-21 15:36:58] User: 160 | Fee status updated | Fee ID: 1, Status: paid
+[2025-09-21 15:49:21] User: 160 | Fee details updated | Fee ID: 1, Amount: 50000, Status: unpaid
+[2025-09-21 15:50:07] User: 160 | Attendance marked | Student: 1, Status: absent, Date: 2025-09-21
+[2025-09-21 15:50:08] User: 160 | Attendance marked | Student: 2, Status: present, Date: 2025-09-21
+[2025-09-21 15:50:09] User: 160 | Attendance marked | Student: 2, Status: late, Date: 2025-09-21
+[2025-09-21 15:50:14] User: 160 | Attendance marked | Student: 3, Status: absent, Date: 2025-09-21
+[2025-09-21 15:53:50] User: 160 | Fee status updated | Fee ID: 1, Status: paid
+[2025-09-21 16:58:37] User: 1 | Bulk attendance saved | Date: 2025-09-21, Subject: 32, Records: 20
+[2025-09-21 16:58:51] User: 1 | Result added | Student: 1, Subject: 32, Marks: 90
+[2025-09-21 16:59:01] User: 1 | Announcement posted | Title: Testing
+[2025-09-21 16:59:07] User: 1 | Fee status updated | Fee ID: 2, Status: paid
+[2025-10-05 08:50:19] User: 241 | Bulk attendance saved | Date: 2025-10-05, Subject: 1, Records: 10
+[2025-10-05 08:50:26] User: 241 | Bulk attendance saved | Date: 2025-10-05, Subject: 1, Records: 10
+[2025-10-05 08:50:34] User: 241 | Bulk attendance saved | Date: 2025-10-05, Subject: 1, Records: 10
+[2025-10-05 08:50:54] User: 241 | Result added | Student: 1, Subject: 1, Marks: 95
+[2025-10-05 08:51:08] User: 241 | Announcement posted | Title: Testing
+[2025-10-05 08:54:29] User: 241 | Fee status updated | Fee ID: 1, Status: paid
+[2025-10-05 08:54:35] User: 241 | Fee status updated | Fee ID: 7, Status: partial
+[2025-10-05 08:54:59] User: 241 | Subject request submitted | Course: Class 12 - Commerce, Subject: Accountancy

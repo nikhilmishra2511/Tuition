@@ -1,0 +1,20 @@
+[2025-09-20 20:04:57] Admin credentials verified successfully | IP: ::1 | Details: Email: nikhilmishra2511@gmail.com
+[2025-09-20 20:04:57] Admin registration attempt with different email | IP: ::1 | Details: Attempted: nikhilmishra2ret511@gmail.com
+[2025-09-20 20:06:00] Admin credentials verified successfully | IP: ::1 | Details: Email: nikhilmishra2511@gmail.com
+[2025-09-20 20:06:00] Admin account created successfully | IP: ::1 | Details: Email: nikhilmishra2511@gmail.com, Name: Nikhil Mishra
+[2025-09-21 14:25:25] Admin login successful | IP: ::1 | Details: Email: nikhilmishra2511@gmail.com
+[2025-09-21 15:16:04] Admin login successful | IP: ::1 | Details: Email: nikhilmishra2511@gmail.com
+[2025-09-21 15:28:36] Admin login successful | IP: ::1 | Details: Email: nikhilmishra2511@gmail.com
+[2025-09-21 16:15:24] Admin login successful | IP: ::1 | Details: Email: nikhilmishra2511@gmail.com
+[2025-09-21 17:00:01] Admin credentials verified successfully | IP: ::1 | Details: Email: nikhilmishra2511@gmail.com
+[2025-09-21 17:00:01] Admin account created successfully | IP: ::1 | Details: Email: nikhilmishra2511@gmail.com, Name: Nikhil Mishra
+[2025-09-21 17:01:57] Admin login successful | IP: ::1 | Details: Email: nikhilmishra2511@gmail.com
+[2025-09-21 17:23:43] Admin credentials verified successfully | IP: ::1 | Details: Email: nikhilmishra2511@gmail.com
+[2025-09-21 17:23:43] Admin account created successfully | IP: ::1 | Details: Email: nikhilmishra2511@gmail.com, Name: Mishra Nikhil Surendra
+[2025-09-21 17:27:51] Admin login successful | IP: ::1 | Details: Email: nikhilmishra2511@gmail.com
+[2025-10-02 15:15:08] Admin login successful | IP: ::1 | Details: Email: nikhilmishra2511@gmail.com
+[2025-10-05 08:59:00] Admin credentials verified successfully | IP: ::1 | Details: Email: nikhilmishra2511@gmail.com
+[2025-10-05 08:59:00] Admin account created successfully | IP: ::1 | Details: Email: nikhilmishra2511@gmail.com, Name: Nikhil
+[2025-10-05 18:08:01] Admin credentials verified successfully | IP: ::1 | Details: Email: nikhilmishra2511@gmail.com
+[2025-10-05 18:08:01] Admin account created successfully | IP: ::1 | Details: Email: nikhilmishra2511@gmail.com, Name: Nikhil Mishra
+[2025-10-05 18:08:56] Admin login successful | IP: ::1 | Details: Email: nikhilmishra2511@gmail.com

@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - Academic Portal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #f1f5f9;
+            --accent: #0ea5e9;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --border: #e2e8f0;
+            --bg-card: #ffffff;
+            --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            min-height: 100vh;
+            color: var(--text-primary);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .header .subtitle {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+
+        .nav-tabs {
+            display: flex;
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 6px;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow);
+            overflow-x: auto;
+            gap: 4px;
+        }
+
+        .nav-tab {
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            font-weight: 500;
+            color: var(--text-secondary);
+            border: none;
+            background: none;
+        }
+
+        .nav-tab.active {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-1px);
+        }
+
+        .nav-tab:hover:not(.active) {
+            background: var(--secondary);
+            color: var(--text-primary);
+        }
+
+        .content-section {
+            display: none;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .card h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .grid {
+            display: grid;
+            gap: 20px;
+        }
+
+        .grid-2 {
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        }
+
+        .grid-3 {
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .info-value {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 16px;
+        }
+
+        .table th,
+        .table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .table th {
+            background: var(--secondary);
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+        }
+
+        .table tr:hover {
+            background: var(--secondary);
+        }
+
+        .badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .badge-success {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .badge-warning {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .badge-danger {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .badge-info {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: var(--border);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--success), var(--accent));
+            transition: width 0.6s ease;
+            border-radius: 4px;
+        }
+
+        .progress-fill.low {
+            background: linear-gradient(90deg, var(--danger), #f87171);
+        }
+
+        .progress-fill.medium {
+            background: linear-gradient(90deg, var(--warning), #fbbf24);
+        }
+
+        .announcement {
+            background: var(--secondary);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 16px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .announcement h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        .announcement p {
+            color: var(--text-secondary);
+            line-height: 1.5;
+            margin-bottom: 8px;
+        }
+
+        .announcement-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .filter-select {
+            padding: 8px 16px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.9rem;
+            background: white;
+            color: var(--text-primary);
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-secondary);
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid var(--border);
+            border-top: 3px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 16px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-secondary);
+        }
+
+        .empty-state h3 {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        .logout-btn {
+            padding: 8px 16px;
+            background: var(--danger);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background: #dc2626;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 12px;
+            }
+
+            .header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .nav-tabs {
+                justify-content: center;
+            }
+
+            .grid-2,
+            .grid-3 {
+                grid-template-columns: 1fr;
+            }
+
+            .table {
+                font-size: 0.85rem;
+            }
+
+            .filter-group {
+                flex-direction: column;
+            }
+
+            .info-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 4px;
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--secondary);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--text-secondary);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div>
+                <h1>Student Dashboard</h1>
+                <p class="subtitle">Apex Achiever</p>
+            </div>
+            <div class="user-info">
+                <div class="avatar" id="userAvatar">S</div>
+                <div>
+                    <div id="userName" style="font-weight: 600;">Loading...</div>
+                    <div id="userRole" style="font-size: 0.9rem; color: var(--text-secondary);">Student</div>
+                </div>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="showSection('profile')">Profile</button>
+            <button class="nav-tab" onclick="showSection('subjects')">Subjects</button>
+            <button class="nav-tab" onclick="showSection('attendance')">Attendance</button>
+            <button class="nav-tab" onclick="showSection('results')">Results</button>
+            <button class="nav-tab" onclick="showSection('fees')">Fees</button>
+            <button class="nav-tab" onclick="showSection('announcements')">Announcements</button>
+        </div>
+
+        <!-- Profile Section -->
+        <div id="profile-section" class="content-section active">
+            <div class="card">
+                <h2>📋 Personal Information</h2>
+                <div id="profileContent" class="loading">
+                    <div class="spinner"></div>
+                    <p>Loading profile information...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Subjects Section -->
+        <div id="subjects-section" class="content-section">
+            <div class="card">
+                <h2>📚 Enrolled Subjects</h2>
+                <div id="subjectsContent" class="loading">
+                    <div class="spinner"></div>
+                    <p>Loading subjects...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Attendance Section -->
+        <div id="attendance-section" class="content-section">
+            <div class="card">
+                <h2>📊 Attendance Tracker</h2>
+                <div id="attendanceContent" class="loading">
+                    <div class="spinner"></div>
+                    <p>Loading attendance data...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Section -->
+        <div id="results-section" class="content-section">
+            <div class="card">
+                <h2>🎯 Exam Results</h2>
+                <div class="filter-group">
+                    <select class="filter-select" id="examTypeFilter" onchange="loadResults()">
+                        <option value="all">All Exams</option>
+                        <option value="internal">Internal</option>
+                        <option value="midterm">Midterm</option>
+                        <option value="final">Final</option>
+                    </select>
+                </div>
+                <div id="resultsContent" class="loading">
+                    <div class="spinner"></div>
+                    <p>Loading results...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fees Section -->
+        <div id="fees-section" class="content-section">
+            <div class="card">
+                <h2>💳 Fee Status</h2>
+                <div id="feesContent" class="loading">
+                    <div class="spinner"></div>
+                    <p>Loading fee information...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Announcements Section -->
+        <div id="announcements-section" class="content-section">
+            <div class="card">
+                <h2>📢 Announcements</h2>
+                <div id="announcementsContent" class="loading">
+                    <div class="spinner"></div>
+                    <p>Loading announcements...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let currentSection = 'profile';
+        let profileData = null;
+
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            loadProfile();
+        });
+
+        // Section switching
+        function showSection(sectionName) {
+            // Hide all sections
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Remove active class from all tabs
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionName + '-section').classList.add('active');
+            
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+            
+            currentSection = sectionName;
+            
+            // Load data for the section if not already loaded
+            switch(sectionName) {
+                case 'profile':
+                    if (!profileData) loadProfile();
+                    break;
+                case 'subjects':
+                    loadSubjects();
+                    break;
+                case 'attendance':
+                    loadAttendance();
+                    break;
+                case 'results':
+                    loadResults();
+                    break;
+                case 'fees':
+                    loadFees();
+                    break;
+                case 'announcements':
+                    loadAnnouncements();
+                    break;
+            }
+        }
+
+        // API call function
+        async function apiCall(action, params = {}) {
+            try {
+                const formData = new FormData();
+                formData.append('action', action);
+                
+                Object.keys(params).forEach(key => {
+                    formData.append(key, params[key]);
+                });
+                
+                const response = await fetch('index.php', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const data = await response.json();
+                return data;
+            } catch (error) {
+                console.error('API call failed:', error);
+                return { status: 'error', message: 'Connection failed' };
+            }
+        }
+
+        // Load Profile
+        async function loadProfile() {
+            const data = await apiCall('get_profile');
+            
+            if (data.status === 'success') {
+                profileData = data.profile;
+                displayProfile(data.profile);
+                
+                // Update header
+                document.getElementById('userName').textContent = data.profile.name;
+                document.getElementById('userAvatar').textContent = data.profile.name.charAt(0).toUpperCase();
+            } else {
+                document.getElementById('profileContent').innerHTML = `
+                    <div class="empty-state">
+                        <h3>Error Loading Profile</h3>
+                        <p>${data.message}</p>
+                    </div>
+                `;
+            }
+        }
+
+        // Display Profile
+        function displayProfile(profile) {
+            const parentInfo = profile.parents.length > 0 ? profile.parents.map(parent => `
+                <div class="info-row">
+                    <span class="info-label">${parent.relation.charAt(0).toUpperCase() + parent.relation.slice(1)}</span>
+                    <span class="info-value">${parent.parent_name}</span>
+                </div>
+                ${parent.phone ? `
+                <div class="info-row">
+                    <span class="info-label">Phone</span>
+                    <span class="info-value">${parent.phone}</span>
+                </div>` : ''}
+                ${parent.address ? `
+                <div class="info-row">
+                    <span class="info-label">Address</span>
+                    <span class="info-value">${parent.address}</span>
+                </div>` : ''}
+            `).join('') : '<div class="info-row"><span class="info-label">No parent/guardian information available</span></div>';
+
+            document.getElementById('profileContent').innerHTML = `
+                <div class="grid grid-2">
+                    <div>
+                        <h3 style="margin-bottom: 16px; color: var(--primary);">Academic Information</h3>
+                         <div class="info-row">
+                    <span class="info-label">Student ID</span>
+                    <span class="info-value">${profile.student_id}</span>
+                </div>
+                        <div class="info-row">
+                            <span class="info-label">Full Name</span>
+                            <span class="info-value">${profile.name}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Email</span>
+                            <span class="info-value">${profile.email}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Roll Number</span>
+                            <span class="info-value">${profile.roll_no}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Course</span>
+                            <span class="info-value">${profile.course_name} (${profile.course_code})</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Current Year</span>
+                            <span class="info-value">${profile.year}</span>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 style="margin-bottom: 16px; color: var(--primary);">Guardian Information</h3>
+                        ${parentInfo}
+                    </div>
+                </div>
+            `;
+        }
+
+        // Load Subjects
+        async function loadSubjects() {
+            document.getElementById('subjectsContent').innerHTML = `
+                <div class="loading">
+                    <div class="spinner"></div>
+                    <p>Loading subjects...</p>
+                </div>
+            `;
+
+            const data = await apiCall('get_subjects');
+            
+            if (data.status === 'success') {
+                displaySubjects(data.subjects);
+            } else {
+                document.getElementById('subjectsContent').innerHTML = `
+                    <div class="empty-state">
+                        <h3>Error Loading Subjects</h3>
+                        <p>${data.message}</p>
+                    </div>
+                `;
+            }
+        }
+
+        // Display Subjects
+        function displaySubjects(subjects) {
+            if (subjects.length === 0) {
+                document.getElementById('subjectsContent').innerHTML = `
+                    <div class="empty-state">
+                        <h3>No Subjects Found</h3>
+                        <p>No subjects are enrolled for your course yet.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const subjectsTable = `
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Subject Name</th>
+                            <th>Subject Code</th>
+                            <th>Semester</th>
+                            <th>Assigned Teacher</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${subjects.map(subject => `
+                            <tr>
+                                <td>${subject.subject_name}</td>
+                                <td><span class="badge badge-info">${subject.subject_code}</span></td>
+                                <td>${subject.semester}</td>
+                                <td>${subject.teacher_name || '<span style="color: var(--text-secondary);">Not Assigned</span>'}</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+
+            document.getElementById('subjectsContent').innerHTML = subjectsTable;
+        }
+
+        // Load Attendance
+        async function loadAttendance() {
+            document.getElementById('attendanceContent').innerHTML = `
+                <div class="loading">
+                    <div class="spinner"></div>
+                    <p>Loading attendance data...</p>
+                </div>
+            `;
+
+            const data = await apiCall('get_attendance');
+            
+            if (data.status === 'success') {
+                displayAttendance(data.attendance);
+            } else {
+                document.getElementById('attendanceContent').innerHTML = `
+                    <div class="empty-state">
+                        <h3>Error Loading Attendance</h3>
+                        <p>${data.message}</p>
+                    </div>
+                `;
+            }
+        }
+
+        // Display Attendance
+        function displayAttendance(attendance) {
+            if (attendance.length === 0) {
+                document.getElementById('attendanceContent').innerHTML = `
+                    <div class="empty-state">
+                        <h3>No Attendance Records</h3>
+                        <p>No attendance data available yet.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const attendanceCards = attendance.map(record => {
+                const percentage = parseFloat(record.attendance_percentage) || 0;
+                let progressClass = 'progress-fill';
+                let badgeClass = 'badge-success';
+                
+                if (percentage < 50) {
+                    progressClass += ' low';
+                    badgeClass = 'badge-danger';
+                } else if (percentage < 75) {
+                    progressClass += ' medium';
+                    badgeClass = 'badge-warning';
+                }
+
+                return `
+                    <div class="card" style="margin-bottom: 16px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                            <h3 style="margin: 0;">${record.subject_name}</h3>
+                            <span class="badge ${badgeClass}">${percentage}%</span>
+                        </div>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; margin-bottom: 12px;">
+                            <div style="text-align: center;">
+                                <div style="font-size: 1.5rem; font-weight: 600; color: var(--primary);">${record.total_classes}</div>
+                                <div style="font-size: 0.9rem; color: var(--text-secondary);">Total Classes</div>
+                            </div>
+                            <div style="text-align: center;">
+                                <div style="font-size: 1.5rem; font-weight: 600; color: var(--success);">${record.present_count}</div>
+                                <div style="font-size: 0.9rem; color: var(--text-secondary);">Present</div>
+                            </div>
+                            <div style="text-align: center;">
+                                <div style="font-size: 1.5rem; font-weight: 600; color: var(--warning);">${record.late_count}</div>
+                                <div style="font-size: 0.9rem; color: var(--text-secondary);">Late</div>
+                            </div>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="${progressClass}" style="width: ${percentage}%;"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('attendanceContent').innerHTML = attendanceCards;
+        }
+
+        // Load Results
+        async function loadResults() {
+            document.getElementById('resultsContent').innerHTML = `
+                <div class="loading">
+                    <div class="spinner"></div>
+                    <p>Loading results...</p>
+                </div>
+            `;
+
+            const examType = document.getElementById('examTypeFilter').value;
+            const response = await fetch(`index.php?action=get_results&exam_type=${examType}`);
+            const data = await response.json();
+            
+            if (data.status === 'success') {
+                displayResults(data.results);
+            } else {
+                document.getElementById('resultsContent').innerHTML = `
+                    <div class="empty-state">
+                        <h3>Error Loading Results</h3>
+                        <p>${data.message}</p>
+                    </div>
+                `;
+            }
+        }
+
+        // Display Results
+        function displayResults(results) {
+            if (results.length === 0) {
+                document.getElementById('resultsContent').innerHTML = `
+                    <div class="empty-state">
+                        <h3>No Results Found</h3>
+                        <p>No exam results available for the selected filter.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const resultsTable = `
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Subject</th>
+                            <th>Subject Code</th>
+                            <th>Semester</th>
+                            <th>Exam Type</th>
+                            <th>Marks</th>
+                            <th>Grade</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${results.map(result => {
+                            let gradeClass = 'badge-success';
+                            if (result.grade === 'F' || result.marks < 40) gradeClass = 'badge-danger';
+                            else if (result.grade === 'D' || result.marks < 60) gradeClass = 'badge-warning';
+                            else if (result.grade === 'C' || result.marks < 80) gradeClass = 'badge-info';
+                            
+                            return `
+                                <tr>
+                                    <td>${result.subject_name}</td>
+                                    <td><span class="badge badge-info">${result.subject_code}</span></td>
+                                    <td>${result.semester}</td>
+                                    <td><span class="badge badge-info">${result.exam_type.toUpperCase()}</span></td>
+                                    <td><strong>${result.marks}</strong></td>
+                                    <td><span class="badge ${gradeClass}">${result.grade || 'N/A'}</span></td>
+                                </tr>
+                            `;
+                        }).join('')}
+                    </tbody>
+                </table>
+            `;
+
+            document.getElementById('resultsContent').innerHTML = resultsTable;
+        }
+
+        // Load Fees
+        async function loadFees() {
+            document.getElementById('feesContent').innerHTML = `
+                <div class="loading">
+                    <div class="spinner"></div>
+                    <p>Loading fee information...</p>
+                </div>
+            `;
+
+            const data = await apiCall('get_fees');
+            
+            if (data.status === 'success') {
+                displayFees(data.fees);
+            } else {
+                document.getElementById('feesContent').innerHTML = `
+                    <div class="empty-state">
+                        <h3>Error Loading Fees</h3>
+                        <p>${data.message}</p>
+                    </div>
+                `;
+            }
+        }
+
+        // Display Fees
+        function displayFees(fees) {
+            if (fees.length === 0) {
+                document.getElementById('feesContent').innerHTML = `
+                    <div class="empty-state">
+                        <h3>No Fee Records</h3>
+                        <p>No fee information available.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const feesTable = `
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Amount</th>
+                            <th>Due Date</th>
+                            <th>Status</th>
+                            <th>Payment Date</th>
+                            <th>Remarks</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${fees.map(fee => {
+                            let statusClass = 'badge-success';
+                            let statusText = fee.status.toUpperCase();
+                            let remarks = '';
+                            
+                            if (fee.status === 'unpaid') {
+                                statusClass = 'badge-danger';
+                                if (fee.is_overdue == 1) {
+                                    remarks = '<span style="color: var(--danger);">OVERDUE</span>';
+                                }
+                            } else if (fee.status === 'partial') {
+                                statusClass = 'badge-warning';
+                            }
+                            
+                            return `
+                                <tr>
+                                    <td><strong>₹${parseFloat(fee.amount).toLocaleString()}</strong></td>
+                                    <td>${new Date(fee.due_date).toLocaleDateString()}</td>
+                                    <td><span class="badge ${statusClass}">${statusText}</span></td>
+                                    <td>${fee.payment_date ? new Date(fee.payment_date).toLocaleDateString() : '-'}</td>
+                                    <td>${remarks}</td>
+                                </tr>
+                            `;
+                        }).join('')}
+                    </tbody>
+                </table>
+            `;
+
+            document.getElementById('feesContent').innerHTML = feesTable;
+        }
+
+        // Load Announcements
+        async function loadAnnouncements() {
+            document.getElementById('announcementsContent').innerHTML = `
+                <div class="loading">
+                    <div class="spinner"></div>
+                    <p>Loading announcements...</p>
+                </div>
+            `;
+
+            const data = await apiCall('get_announcements');
+            
+            if (data.status === 'success') {
+                displayAnnouncements(data.announcements);
+            } else {
+                document.getElementById('announcementsContent').innerHTML = `
+                    <div class="empty-state">
+                        <h3>Error Loading Announcements</h3>
+                        <p>${data.message}</p>
+                    </div>
+                `;
+            }
+        }
+
+        // Display Announcements
+        function displayAnnouncements(announcements) {
+            if (announcements.length === 0) {
+                document.getElementById('announcementsContent').innerHTML = `
+                    <div class="empty-state">
+                        <h3>No Announcements</h3>
+                        <p>No announcements available at the moment.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const announcementsHtml = announcements.map(announcement => {
+                const createdDate = new Date(announcement.created_at).toLocaleString();
+                return `
+                    <div class="announcement">
+                        <h3>${announcement.title}</h3>
+                        <p>${announcement.content}</p>
+                        <div class="announcement-meta">
+                            <span>By: ${announcement.teacher_name}</span>
+                            <span>${createdDate}</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('announcementsContent').innerHTML = announcementsHtml;
+        }
+
+        // Logout function
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                fetch('logout.php', { method: 'POST' })
+                    .then(() => {
+                        window.location.href = '../../Auth/index.html';
+                    })
+                    .catch(() => {
+                        window.location.href = '../../Auth/index.html';
+                    });
+            }
+        }
+    </script>
+</body>
+</html>

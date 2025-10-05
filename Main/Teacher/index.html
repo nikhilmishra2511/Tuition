@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Dashboard - Vaishali Tuition Classes</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <nav class="navbar">
+        <h1>Teacher Dashboard</h1>
+        <div class="user-info">
+            <div class="user-avatar" id="userAvatar"></div>
+            <div>
+                <div id="userName" style="font-weight: 600;"></div>
+                <div id="userEmail" style="font-size: 0.9rem; opacity: 0.8;"></div>
+            </div>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="dashboard-header">
+            <h2>Welcome Back!</h2>
+            <p style="color: #b3c6d8;">Select a subject to manage your classes</p>
+        </div>
+
+        <!-- Subject Selector -->
+        <div class="subject-selector-card">
+            <label for="classSubjectSelector">Select Subject to Manage:</label>
+            <select id="classSubjectSelector" onchange="onSubjectChange()">
+                <option value="">Choose a subject...</option>
+            </select>
+        </div>
+
+        <!-- Statistics Cards -->
+        <div class="stats-grid" id="statsGrid">
+            <div class="stat-card">
+                <div class="stat-number" id="totalStudents">-</div>
+                <div class="stat-label">Total Students</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="presentToday">-</div>
+                <div class="stat-label">Present Today</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="unpaidFees">-</div>
+                <div class="stat-label">Unpaid Fees</div>
+            </div>
+        </div>
+
+        <!-- Main Tabs -->
+        <div class="tabs-container">
+            <div class="tabs">
+                <button class="tab active" onclick="switchTab('attendance')">Attendance</button>
+                <button class="tab" onclick="switchTab('results')">Results</button>
+                <button class="tab" onclick="switchTab('announcements')">Announcements</button>
+                <button class="tab" onclick="switchTab('fees')">Fee Status</button>
+                <button class="tab" onclick="switchTab('requests')">Subject Requests</button>
+                <button class="tab" onclick="switchTab('reports')">Reports</button>
+            </div>
+
+            <!-- Attendance Tab -->
+            <div class="tab-content active" id="attendance">
+                <h3>Attendance Management</h3>
+                <div class="date-restriction-notice">
+                    Attendance can only be marked for today and yesterday
+                </div>
+                <div class="attendance-controls">
+                    <div class="form-group">
+                        <label for="attendanceDate">Select Date:</label>
+                        <input type="date" id="attendanceDate">
+                    </div>
+                    <button class="btn" onclick="loadAttendance()">Load Attendance</button>
+                    <button class="btn btn-success" onclick="markAllPresent()">Mark All Present</button>
+                </div>
+                
+                <div id="attendanceContent">
+                    <div class="loading">Select a subject and date to view attendance</div>
+                </div>
+
+                <div class="save-attendance-section" id="saveAttendanceSection" style="display: none;">
+                    <h4 style="margin-bottom: 1rem; color: #667eea;">Save Attendance</h4>
+                    <p style="margin-bottom: 1rem; color: #b3c6d8;">Make sure to save your attendance after marking all students</p>
+                    <button class="btn btn-success" onclick="saveAttendance()">Save Attendance</button>
+                </div>
+            </div>
+
+            <!-- Results Tab -->
+            <div class="tab-content" id="results">
+                <h3>Student Results</h3>
+                <div style="margin-bottom: 2rem;">
+                    <button class="btn" onclick="showAddResultModal()">Add New Result</button>
+                    <button class="btn" onclick="loadResults()">Refresh Results</button>
+                </div>
+                
+                <div id="resultsContent">
+                    <div class="loading">Select a subject to view results</div>
+                </div>
+            </div>
+
+            <!-- Announcements Tab -->
+            <div class="tab-content" id="announcements">
+                <h3>Announcements</h3>
+                <div style="margin-bottom: 2rem;">
+                    <button class="btn" onclick="showAddAnnouncementModal()">Post New Announcement</button>
+                    <button class="btn" onclick="loadAnnouncements()">Refresh</button>
+                </div>
+                
+                <div id="announcementsContent">
+                    <div class="loading">Select a subject to view announcements</div>
+                </div>
+            </div>
+
+            <!-- Fees Tab -->
+            <div class="tab-content" id="fees">
+                <h3>Fee Status</h3>
+                <div style="margin-bottom: 2rem;">
+                    <button class="btn" onclick="loadFeeStatus()">Refresh Fee Status</button>
+                </div>
+                
+                <div id="feesContent">
+                    <div class="loading">Select a subject to view fee status</div>
+                </div>
+            </div>
+
+            <!-- Subject Requests Tab -->
+            <div class="tab-content" id="requests">
+                <h3>Subject Assignment Requests</h3>
+                <div style="margin-bottom: 2rem;">
+                    <button class="btn" onclick="showNewRequestModal()">Request New Subject</button>
+                    <button class="btn" onclick="loadRequests()">Refresh Requests</button>
+                </div>
+                
+                <div id="requestsContent">
+                    <div class="loading">Loading requests...</div>
+                </div>
+            </div>
+
+            <!-- Reports Tab -->
+            <div class="tab-content" id="reports">
+                <h3>Class Reports</h3>
+                <div style="margin-bottom: 2rem;">
+                    <button class="btn" onclick="generateAttendanceReport()">Attendance Report</button>
+                    <button class="btn" onclick="generateResultsReport()">Results Report</button>
+                </div>
+                
+                <div id="reportsContent">
+                    <div class="loading">Select a subject and report type to generate</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Result Modal -->
+    <div class="modal" id="addResultModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add Student Result</h3>
+                <button class="close-btn" onclick="closeModal('addResultModal')">&times;</button>
+            </div>
+            <form id="addResultForm">
+                <div class="form-group">
+                    <label for="resultStudent">Student</label>
+                    <select id="resultStudent" required>
+                        <option value="">Select Student</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="resultMarks">Marks (Out of 100)</label>
+                    <input type="number" id="resultMarks" min="0" max="100" required>
+                </div>
+                <div class="form-group">
+                    <label for="resultGrade">Grade</label>
+                    <select id="resultGrade" required>
+                        <option value="">Select Grade</option>
+                        <option value="A+">A+ (90-100)</option>
+                        <option value="A">A (80-89)</option>
+                        <option value="B+">B+ (70-79)</option>
+                        <option value="B">B (60-69)</option>
+                        <option value="C+">C+ (50-59)</option>
+                        <option value="C">C (40-49)</option>
+                        <option value="D">D (30-39)</option>
+                        <option value="F">F (Below 30)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="resultExamType">Exam Type</label>
+                    <select id="resultExamType" required>
+                        <option value="">Select Exam Type</option>
+                        <option value="internal">Internal Exam</option>
+                        <option value="midterm">Midterm Exam</option>
+                        <option value="final">Final Exam</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn">Add Result</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Announcement Modal -->
+    <div class="modal" id="addAnnouncementModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Post New Announcement</h3>
+                <button class="close-btn" onclick="closeModal('addAnnouncementModal')">&times;</button>
+            </div>
+            <form id="addAnnouncementForm">
+                <div class="form-group">
+                    <label for="announcementTitle">Title</label>
+                    <input type="text" id="announcementTitle" required maxlength="200" placeholder="Enter announcement title">
+                </div>
+                <div class="form-group">
+                    <label for="announcementContent">Content</label>
+                    <textarea id="announcementContent" rows="5" required placeholder="Enter announcement details"></textarea>
+                </div>
+                <button type="submit" class="btn">Post Announcement</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- New Request Modal -->
+    <div class="modal" id="newRequestModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Request New Subject Assignment</h3>
+                <button class="close-btn" onclick="closeModal('newRequestModal')">&times;</button>
+            </div>
+            <form id="newRequestForm">
+                <div class="form-group">
+                    <label for="requestCourse">Course</label>
+                    <select id="requestCourse" required>
+                        <option value="">Select Course</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="requestSubject">Subject</label>
+                    <select id="requestSubject" required>
+                        <option value="">First select a course</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn">Submit Request</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="index.js"></script>
+</body>
+</html>

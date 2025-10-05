@@ -1,0 +1,1527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apex Achiever</title>
+    <style>
+       * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow-y:auto;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Video background */
+#bgVideo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    z-index: -1; 
+    filter: brightness(0.5); 
+}
+
+.container {
+    width: 550px;
+    height: 750px;
+    perspective: 1000px;
+    display: flex;
+    flex-direction: column;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.15); 
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 
+        0 25px 50px rgba(0, 0, 0, 0.15),
+        0 10px 20px rgba(0, 0, 0, 0.1),
+        inset 0 -2px 10px rgba(255, 255, 255, 0.5);
+    transform-style: preserve-3d;
+    transition: transform 0.4s ease, box-shadow 0.4s ease, background 0.4s ease;
+    position: relative;
+    overflow: hidden;
+    will-change: transform;
+    backdrop-filter: blur(10px);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transform: rotate(45deg);
+    animation: shine 6s infinite;
+    opacity: 0.5;
+}
+
+@keyframes shine {
+    0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+    100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 15px;
+    position: relative;
+    z-index: 2;
+    flex-shrink: 0;
+}
+
+.header .logo {
+    width: 200px;      
+    height: 200;      
+    position: relative;
+    top: -5%;          
+}
+
+.header h1 {
+    color: #ffffff;
+    font-size: 1.6rem;
+    margin-bottom: 6px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.5), 0 4px 16px rgba(0,0,0,0.3);
+}
+
+.header p {
+    color: #f0f0f0;
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.4);
+}
+
+.form-container {
+    position: relative;
+    overflow: hidden;
+    flex: 1;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+}
+
+.form-wrapper {
+    display: flex;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    width: 200%;
+}
+
+.form {
+    width: 50%;
+    padding: 0 20px;
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+
+.form.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.input-group {
+    margin-bottom: 12px;
+    position: relative;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 4px;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.8rem;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.5);
+    letter-spacing: 0.3px;
+}
+
+.input-group input, .input-group select {
+    width: 100%;
+    padding: 10px 14px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 10px;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    background: rgba(255, 255, 255, 0.95);
+    color: #1a1a1a;
+    font-weight: 500;
+}
+
+.input-group input::placeholder {
+    color: #666666;
+    font-weight: 400;
+}
+
+.input-group input:focus, .input-group select:focus {
+    outline: none;
+    border-color: #3498db;
+    box-shadow: 0 0 20px rgba(52, 152, 219, 0.25);
+    transform: translateY(-1px);
+    background: rgba(255, 255, 255, 1);
+}
+
+.input-group input.error, .input-group select.error {
+    border-color: #e74c3c;
+    animation: shake 0.5s ease;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+.error-message {
+    color: #ff6b6b;
+    font-size: 0.8rem;
+    margin-top: 4px;
+    display: none;
+    font-weight: 600;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+
+.role-selection {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.role-option {
+    flex: 1;
+    text-align: center;
+    padding: 8px;
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: rgba(255, 255, 255, 0.9);
+}
+
+.role-option:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    border-color: #bdc3c7;
+}
+
+.role-option.selected {
+    border-color: #3498db;
+    background: linear-gradient(135deg, rgba(52, 152, 219, 0.1), rgba(41, 128, 185, 0.1));
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(52, 152, 219, 0.2);
+}
+
+.role-option.admin-role {
+    border-color: #e74c3c;
+    background: linear-gradient(135deg, rgba(231, 76, 60, 0.1), rgba(192, 57, 43, 0.1));
+}
+
+.role-option.admin-role:hover,
+.role-option.admin-role.selected {
+    border-color: #c0392b;
+    background: linear-gradient(135deg, rgba(231, 76, 60, 0.2), rgba(192, 57, 43, 0.2));
+    box-shadow: 0 8px 20px rgba(231, 76, 60, 0.3);
+}
+
+.role-option input {
+    display: none;
+}
+
+.role-option span {
+    font-weight: 700;
+    color: #1a1a1a;
+    font-size: 0.9rem;
+}
+
+.toggle-container {
+    display: flex;
+    background: rgba(52, 152, 219, 0.08);
+    border-radius: 12px;
+    margin-bottom: 15px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+    flex-shrink: 0;
+}
+
+.toggle-option {
+    flex: 1;
+    padding: 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #e0e0e0;
+    position: relative;
+    z-index: 1;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+
+.toggle-option.active {
+    color: white;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.toggle-slider {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(135deg, #3498db, #2980b9);
+    border-radius: 15px;
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 0;
+    box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, #3498db, #2980b9);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    transform: translateY(0);
+    box-shadow: 0 8px 25px rgba(52, 152, 219, 0.4);
+    letter-spacing: 0.5px;
+}
+
+.submit-btn:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(52, 152, 219, 0.5);
+    background: linear-gradient(135deg, #2980b9, #2471a3);
+}
+
+.submit-btn:active:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 5px 20px rgba(52, 152, 219, 0.4);
+}
+
+.submit-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.forgot-password {
+    text-align: center;
+    margin-top: 10px;
+}
+
+.forgot-password a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.8rem;
+    transition: color 0.3s ease;
+    font-weight: 600;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.4);
+}
+
+.forgot-password a:hover {
+    color: #5dade2;
+    text-decoration: underline;
+}
+
+/* Overlay */
+.overlay {
+    position: fixed;
+    top: 0; 
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0,0,0,0.8);
+    display: none; 
+    justify-content: center;
+    align-items: center;
+    z-index: 10000; 
+    backdrop-filter: blur(5px);
+}
+
+/* Popup Box */
+.popup {
+    background: rgba(255,255,255,0.95);
+    border-radius: 20px;
+    padding: 30px;
+    width: 90%;
+    max-width: 400px;
+    max-height: 85vh;
+    overflow-y: auto;
+    text-align: center;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.3);
+    animation: popupFade 0.4s ease;
+    position: relative;
+    z-index: 10001; 
+}
+
+.popup h2 {
+    margin-bottom: 15px;
+    font-size: 1.5rem;
+    color: #2c3e50;
+}
+
+.popup p {
+    margin-bottom: 12px;
+    font-size: 0.95rem;
+    color: #555;
+}
+
+.popup a {
+    display: block;
+    margin: 6px 0;
+    color: #3498db;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.popup a:hover {
+    color: #2980b9;
+    text-decoration: underline;
+}
+
+.popup button {
+    margin-top: 12px;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #3498db, #2980b9);
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.popup button:hover {
+    background: linear-gradient(135deg, #2980b9, #2471a3);
+}
+
+@keyframes popupFade {
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+/* Role-specific popups */
+.role-popup {
+    max-width: 480px; 
+    max-height: 80vh; 
+}
+
+.role-popup .input-group {
+    text-align: left;
+}
+
+.role-popup .input-group label {
+    text-align: left;
+    color: #2c3e50;
+    text-shadow: none;
+}
+
+.role-popup select {
+    appearance: none; 
+    background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23007BBF%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E');
+    background-repeat: no-repeat;
+    background-position: right 15px center;
+    background-size: 12px;
+    padding-right: 40px; 
+}
+
+/* Admin Verification Popup Styles */
+.admin-popup {
+    max-width: 420px;
+}
+
+.admin-popup .verification-code-input {
+    font-size: 1.4rem;
+    text-align: center;
+    letter-spacing: 6px;
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+.admin-popup .info-text {
+    background: rgba(52, 152, 219, 0.1);
+    padding: 12px;
+    border-radius: 10px;
+    margin: 12px 0;
+    color: #2c3e50;
+    font-size: 0.85rem;
+    border-left: 4px solid #3498db;
+}
+
+.admin-popup .warning-text {
+    background: rgba(231, 76, 60, 0.1);
+    padding: 12px;
+    border-radius: 10px;
+    margin: 12px 0;
+    color: #c0392b;
+    font-size: 0.85rem;
+    border-left: 4px solid #e74c3c;
+}
+
+.admin-popup .success-text {
+    background: rgba(39, 174, 96, 0.1);
+    padding: 12px;
+    border-radius: 10px;
+    margin: 12px 0;
+    color: #27ae60;
+    font-size: 0.85rem;
+    border-left: 4px solid #27ae60;
+}
+
+.admin-popup .countdown {
+    font-weight: bold;
+    color: #e74c3c;
+    margin: 8px 0;
+}
+
+.admin-popup .input-group label {
+    color: #2c3e50;
+    text-shadow: none;
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, #95a5a6, #7f8c8d);
+    margin-left: 8px;
+}
+
+.btn-secondary:hover {
+    background: linear-gradient(135deg, #7f8c8d, #6c7b7d);
+}
+
+.loading {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgba(255,255,255,.3);
+    border-radius: 50%;
+    border-top-color: #fff;
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.success-message {
+    background: linear-gradient(135deg, #27ae60, #229954);
+    color: white;
+    padding: 12px;
+    border-radius: 10px;
+    text-align: center;
+    margin-bottom: 12px;
+    display: none;
+    animation: slideUp 0.5s ease;
+    box-shadow: 0 8px 20px rgba(39, 174, 96, 0.3);
+    font-size: 0.9rem;
+    flex-shrink: 0;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        width: 85vw;
+        height: 70vh;
+    }
+    
+    .card {
+        padding: 20px 15px;
+    }
+    
+    .header h1 {
+        font-size: 1.4rem;
+    }
+    
+    .header .logo {
+        width: 100px;
+    }
+    
+    .role-selection {
+        flex-direction: column;
+        gap: 6px;
+    }
+    
+    .input-group input {
+        padding: 10px 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        width: 95vw;
+        height: 80vh;
+        padding: 10px;
+    }
+    
+    .card {
+        padding: 15px 12px;
+    }
+    
+    .header h1 {
+        font-size: 1.3rem;
+    }
+    
+    .header .logo {
+        width: 90px;
+    }
+    
+    .toggle-option {
+        padding: 10px;
+        font-size: 0.85rem;
+    }
+    
+    .input-group {
+        margin-bottom: 10px;
+    }
+}
+
+@media (max-height: 600px) {
+    .container {
+        height: 85vh;
+    }
+    
+    .card {
+        padding: 12px;
+    }
+    
+    .header {
+        margin-bottom: 10px;
+    }
+    
+    .header h1 {
+        font-size: 1.3rem;
+        margin-bottom: 4px;
+    }
+    
+    .header .logo {
+        width: 90px;
+    }
+    
+    .input-group {
+        margin-bottom: 8px;
+    }
+    
+    .toggle-container {
+        margin-bottom: 10px;
+    }
+
+    .input-group label {
+        font-size: 0.75rem;
+        margin-bottom: 3px;
+    }
+
+    .input-group input, .input-group select {
+        padding: 8px 12px;
+        font-size: 0.85rem;
+    }
+}
+    </style>
+</head>
+<body>
+
+    <!-- Video Background -->
+    <video autoplay muted loop id="bgVideo">
+        <source src="../Assets/bg.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+
+    <div class="container">
+        <div class="card">
+            <div class="header">
+                <img src="../Assets/logo.webp" alt="College Management Portal Logo" class="logo">
+                <h1>Apex Achiever</h1>
+                <p>Your gateway to learning and achievements</p>
+            </div>
+
+            <div class="success-message" id="successMessage">
+                Operation completed successfully! Redirecting...
+            </div>
+
+            <div class="toggle-container">
+                <div class="toggle-option active" onclick="showLogin()">Login</div>
+                <div class="toggle-option" onclick="showSignup()">Sign Up</div>
+                <div class="toggle-slider" id="toggleSlider"></div>
+            </div>
+
+            <div class="form-container">
+                <div class="form-wrapper" id="formWrapper">
+                    <!-- Login Form -->
+                    <div class="form" id="loginForm">
+                        <div class="input-group">
+                            <label for="loginEmail">Email Address</label>
+                            <input type="email" id="loginEmail" placeholder="Enter your email" required>
+                            <div class="error-message" id="loginEmailError">Please enter a valid email address</div>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="loginPassword">Password</label>
+                            <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                            <div class="error-message" id="loginPasswordError">Password is required</div>
+                        </div>
+                        
+                        <button class="submit-btn" onclick="handleLogin()" id="loginBtn">
+                            Login 
+                        </button>
+                        
+                        <div class="forgot-password">
+                            <a href="#" onclick="showForgotPasswordPopup()">Forgot Password?</a>
+                        </div>
+                    </div>
+
+                    <!-- Signup Form -->
+                    <div class="form hidden" id="signupForm">
+                        <div class="input-group">
+                            <label for="signupName">Full Name</label>
+                            <input type="text" id="signupName" placeholder="Enter your full name" required>
+                            <div class="error-message" id="signupNameError">Please enter your full name</div>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="signupEmail">Email Address</label>
+                            <input type="email" id="signupEmail" placeholder="Enter your email" required>
+                            <div class="error-message" id="signupEmailError">Please enter a valid email address</div>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="signupPassword">Password</label>
+                            <input type="password" id="signupPassword" placeholder="Create a strong password" required>
+                            <div class="error-message" id="signupPasswordError">Password must be at least 8 characters</div>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>Select Role</label>
+                            <div class="role-selection">
+                                <div class="role-option" onclick="selectRole('student')">
+                                    <input type="radio" name="role" value="student">
+                                    <span>Student</span>
+                                </div>
+                                <div class="role-option" onclick="selectRole('teacher')">
+                                    <input type="radio" name="role" value="teacher">
+                                    <span>Teacher</span>
+                                </div>
+                                <div class="role-option" onclick="selectRole('parent')">
+                                    <input type="radio" name="role" value="parent">
+                                    <span>Parent</span>
+                                </div>
+                                <div class="role-option admin-role" onclick="selectRole('admin')">
+                                    <input type="radio" name="role" value="admin">
+                                    <span>Admin</span>
+                                </div>
+                            </div>
+                            <div class="error-message" id="roleError">Please select a role</div>
+                        </div>
+                        
+                        <button class="submit-btn" onclick="handleSignup()" id="signupBtn">
+                            Create Account
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Forgot Password Popup -->
+    <div id="forgotPopup" class="overlay">
+        <div class="popup">
+            <h2>Password Reset</h2>
+            <p>Password reset feature coming soon!<br>
+            Please create a new account or contact customer support.</p>
+            
+            <a href="tel:9104474789">☎️ Call: +91 9104474789</a>
+            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=Vaishalisingh@gmail.com" target="_blank">
+               📧 Email: Vaishalisingh@gmail.com
+            </a>
+            <a href="tel:8200756741">☎️ Call: +91 8200756741</a>
+            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=divyagoswami1452004@gmail.com" target="_blank">
+               📧 Email: divyagoswami1452004@gmail.com
+            </a>
+
+            <button onclick="closeForgotPopup()">Close</button>
+        </div>
+    </div>
+
+    <!-- Admin Verification Notice Popup -->
+    <div id="adminVerificationPopup" class="overlay">
+        <div class="popup admin-popup">
+            <h2>Admin Account Verification</h2>
+            <div class="warning-text">
+                <strong>Security Notice:</strong> Admin account creation requires credential verification.
+            </div>
+            <p>Only authorized administrators can create admin accounts.</p>
+            
+            <div class="info-text">
+                You will need to provide the correct admin email and password<br>
+                This process is secure and immediate<br>
+                Multiple failed attempts will be blocked for security
+            </div>
+
+            <button class="submit-btn" onclick="sendAdminVerification()" id="sendVerificationBtn">
+                Enter Admin Credentials
+            </button>
+            <button class="submit-btn btn-secondary" onclick="closeAdminVerificationPopup()">Cancel</button>
+        </div>
+    </div>
+
+    <!-- Admin Credentials Entry Popup -->
+    <div id="adminCredentialsPopup" class="overlay">
+        <div class="popup admin-popup">
+            <h2>Enter Admin Credentials</h2>
+            <p>Please enter your authorized admin email and password:</p>
+            
+            <div class="input-group">
+                <label for="adminEmailInput">Admin Email</label>
+                <input type="email" id="adminEmailInput" placeholder="Enter admin email" required>
+                <div class="error-message" id="adminEmailError">Please enter a valid email address</div>
+            </div>
+
+            <div class="input-group">
+                <label for="adminPasswordInput">Admin Password</label>
+                <input type="password" id="adminPasswordInput" placeholder="Enter admin password" required>
+                <div class="error-message" id="adminPasswordError">Password is required</div>
+            </div>
+
+            <div class="warning-text">
+                <strong>Security Warning:</strong><br>
+                Only the authorized admin can create admin accounts<br>
+                Multiple failed attempts will be blocked<br>
+                All verification attempts are logged for security
+            </div>
+
+            <button class="submit-btn" onclick="verifyAdminCredentials()" id="verifyCredentialsBtn">
+                Verify Credentials
+            </button>
+            <button class="submit-btn btn-secondary" onclick="backToAdminSignup()">Back</button>
+        </div>
+    </div>
+
+    <!-- Teacher Details Popup -->
+    <div id="teacherDetailsPopup" class="overlay">
+        <div class="popup role-popup">
+            <h2>Teacher Details</h2>
+            <p>Please provide your course and subject information.</p>
+            <div class="input-group">
+                <label for="teacherCourse">Course</label>
+                <select id="teacherCourse" required>
+                    <option value="">Select Course</option>
+                </select>
+                <div class="error-message" id="teacherCourseError">Please select a course</div>
+            </div>
+            <div class="input-group">
+                <label for="teacherSubject">Subject</label>
+                <select id="teacherSubject" required>
+                    <option value="">Select Subject</option>
+                </select>
+                <div class="error-message" id="teacherSubjectError">Please select a subject</div>
+            </div>
+            <button class="submit-btn" onclick="handleRoleSpecificSignup()" id="teacherDetailsBtn">
+                Submit Details
+            </button>
+            <button class="submit-btn btn-secondary" onclick="closeRolePopup('teacherDetailsPopup')">Cancel</button>
+        </div>
+    </div>
+
+    <!-- Student Details Popup -->
+    <div id="studentDetailsPopup" class="overlay">
+        <div class="popup role-popup">
+            <h2>Student Details</h2>
+            <p>Please provide your academic information.<br>
+            <small>Roll number will be auto-generated based on course and year.</small></p>
+            <div class="input-group">
+                <label for="studentCourse">Course</label>
+                <select id="studentCourse" required>
+                    <option value="">Select Course</option>
+                </select>
+                <div class="error-message" id="studentCourseError">Please select a course</div>
+            </div>
+            <div class="input-group">
+                <label for="studentYear">Year</label>
+                <select id="studentYear" required>
+                    <option value="">Select Year</option>
+                </select>
+                <div class="error-message" id="studentYearError">Please select a year</div>
+            </div>
+            <button class="submit-btn" onclick="handleRoleSpecificSignup()" id="studentDetailsBtn">
+                Submit Details
+            </button>
+            <button class="submit-btn btn-secondary" onclick="closeRolePopup('studentDetailsPopup')">Cancel</button>
+        </div>
+    </div>
+
+    <!-- Parent Details Popup -->
+    <div id="parentDetailsPopup" class="overlay">
+        <div class="popup role-popup">
+            <h2>Parent Details</h2>
+            <p>Please link your account to a student.</p>
+            <div class="input-group">
+                <label for="parentStudentId">Student ID</label>
+                <input type="number" id="parentStudentId" placeholder="Enter student ID" required>
+                <div class="error-message" id="parentStudentIdError">Please enter a valid student ID</div>
+            </div>
+            <div class="input-group">
+                <label for="parentRelation">Relation to Student</label>
+                <select id="parentRelation" required>
+                    <option value="">Select Relation</option>
+                    <option value="father">Father</option>
+                    <option value="mother">Mother</option>
+                    <option value="guardian">Guardian</option>
+                </select>
+                <div class="error-message" id="parentRelationError">Please select a relation</div>
+            </div>
+            <div class="input-group">
+                <label for="parentPhone">Phone Number (Optional)</label>
+                <input type="tel" id="parentPhone" placeholder="Enter phone number">
+                <div class="error-message" id="parentPhoneError"></div>
+            </div>
+            <div class="input-group">
+                <label for="parentAddress">Address (Optional)</label>
+                <input type="text" id="parentAddress" placeholder="Enter address">
+                <div class="error-message" id="parentAddressError"></div>
+            </div>
+            <button class="submit-btn" onclick="handleRoleSpecificSignup()" id="parentDetailsBtn">
+                Submit Details
+            </button>
+            <button class="submit-btn btn-secondary" onclick="closeRolePopup('parentDetailsPopup')">Cancel</button>
+        </div>
+    </div>
+
+    <script>
+        const formWrapper = document.getElementById('formWrapper');
+        const toggleSlider = document.getElementById('toggleSlider');
+        const loginForm = document.getElementById('loginForm');
+        const signupForm = document.getElementById('signupForm');
+        const toggleOptions = document.querySelectorAll('.toggle-option');
+        let currentForm = 'login';
+        let selectedRole = null;
+
+        // Store basic signup data temporarily
+        let tempSignupData = {};
+
+        // --- Form toggle functions ---
+        function showLogin() {
+            formWrapper.style.transform = 'translateX(0)';
+            toggleSlider.style.transform = 'translateX(0)';
+            loginForm.classList.remove('hidden');
+            signupForm.classList.add('hidden');
+            toggleOptions[0].classList.add('active');
+            toggleOptions[1].classList.remove('active');
+            currentForm = 'login';
+            resetValidations();
+        }
+
+        function showSignup() {
+            formWrapper.style.transform = 'translateX(-50%)';
+            toggleSlider.style.transform = 'translateX(100%)';
+            loginForm.classList.add('hidden');
+            signupForm.classList.remove('hidden');
+            toggleOptions[0].classList.remove('active');
+            toggleOptions[1].classList.add('active');
+            currentForm = 'signup';
+            resetValidations();
+        }
+
+        // --- Role selection ---
+        function selectRole(role) {
+            selectedRole = role;
+
+            // Remove "selected" from all
+            document.querySelectorAll('.role-option').forEach(option => {
+                option.classList.remove('selected');
+                option.querySelector('input').checked = false; 
+            });
+
+            // Add "selected" to the clicked one + check radio
+            const selectedOption = document.querySelector(`.role-option input[value="${role}"]`);
+            if (selectedOption) {
+                selectedOption.parentElement.classList.add('selected');
+                selectedOption.checked = true;
+            }
+
+            // Remove error if showing
+            document.getElementById('roleError').style.display = 'none';
+        }
+
+        // --- Validations ---
+        function resetValidations() {
+            document.querySelectorAll('.error-message').forEach(el => el.style.display = 'none');
+            document.querySelectorAll('input, select').forEach(input => input.classList.remove('error'));
+        }
+
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+
+        function validatePassword(password) {
+            return password.length >= 8;
+        }
+
+        function showError(inputId, errorId, message) {
+            const inputElement = document.getElementById(inputId);
+            if (inputElement) {
+                inputElement.classList.add('error');
+            }
+            const errorElement = document.getElementById(errorId);
+            if (errorElement) {
+                errorElement.textContent = message;
+                errorElement.style.display = 'block';
+            }
+        }
+
+        // --- Show popup message ---
+        function showPopup(message, isSuccess = true) {
+            const popup = document.createElement('div');
+            popup.textContent = message;
+            popup.style.position = 'fixed';
+            popup.style.top = '20px';
+            popup.style.left = '50%';
+            popup.style.transform = 'translateX(-50%)';
+            popup.style.background = isSuccess ? 'linear-gradient(135deg, #27ae60, #229954)' : 'linear-gradient(135deg, #e74c3c, #c0392b)';
+            popup.style.color = 'white';
+            popup.style.padding = '15px 25px';
+            popup.style.borderRadius = '12px';
+            popup.style.boxShadow = '0 5px 20px rgba(0,0,0,0.3)';
+            popup.style.zIndex = 99999;
+            popup.style.fontWeight = '600';
+            popup.style.maxWidth = '90%';
+            popup.style.wordWrap = 'break-word';
+            document.body.appendChild(popup);
+            setTimeout(() => popup.remove(), 5000);
+        }
+
+        // --- Admin Verification Functions (Updated for hardcoded system) ---
+        function showAdminVerificationPopup() {
+            document.getElementById('adminVerificationPopup').style.display = 'flex';
+        }
+
+        function closeAdminVerificationPopup() {
+            document.getElementById('adminVerificationPopup').style.display = 'none';
+            document.getElementById('adminCredentialsPopup').style.display = 'none';
+        }
+
+        function sendAdminVerification() {
+            // Show credentials popup instead of sending email
+            document.getElementById('adminVerificationPopup').style.display = 'none';
+            showAdminCredentialsPopup();
+        }
+
+        function showAdminCredentialsPopup() {
+            document.getElementById('adminCredentialsPopup').style.display = 'flex';
+            document.getElementById('adminEmailInput').focus();
+        }
+
+        function verifyAdminCredentials() {
+            const email = document.getElementById('adminEmailInput').value.trim();
+            const password = document.getElementById('adminPasswordInput').value;
+            
+            if (!email || !password) {
+                showPopup('Please enter both email and password', false);
+                return;
+            }
+            
+            if (!validateEmail(email)) {
+                showPopup('Please enter a valid email address', false);
+                return;
+            }
+            
+            const verifyBtn = document.getElementById('verifyCredentialsBtn');
+            const originalText = verifyBtn.innerHTML;
+            verifyBtn.innerHTML = '<span class="loading"></span> Verifying...';
+            verifyBtn.disabled = true;
+            
+            fetch('auth.php', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+                body: `action=verify_admin_credentials&email=${encodeURIComponent(email)}&password=${encodeURIComponent(password)}`
+            })
+            .then(res => res.json())
+            .then(data => {
+                verifyBtn.innerHTML = originalText;
+                verifyBtn.disabled = false;
+                
+                if (data.status === 'success') {
+                    showPopup(data.message, true);
+                    document.getElementById('adminCredentialsPopup').style.display = 'none';
+                    // Now proceed with regular admin signup
+                    handleRoleSpecificSignup();
+                } else {
+                    showPopup(data.message, false);
+                    // Clear password field on failure
+                    document.getElementById('adminPasswordInput').value = '';
+                    document.getElementById('adminPasswordInput').focus();
+                }
+            })
+            .catch(err => {
+                verifyBtn.innerHTML = originalText;
+                verifyBtn.disabled = false;
+                console.error('Admin verification error:', err);
+                showPopup('Connection error. Please try again.', false);
+            });
+        }
+
+        function backToAdminSignup() {
+            document.getElementById('adminCredentialsPopup').style.display = 'none';
+            // Reset form if needed
+            document.getElementById('adminEmailInput').value = '';
+            document.getElementById('adminPasswordInput').value = '';
+        }
+
+        // --- Login ---
+        function handleLogin() {
+            resetValidations();
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            let isValid = true;
+
+            if (!validateEmail(email)) {
+                showError('loginEmail', 'loginEmailError', 'Please enter a valid email address');
+                isValid = false;
+            }
+            if (!password.trim()) {
+                showError('loginPassword', 'loginPasswordError', 'Password is required');
+                isValid = false;
+            }
+
+            if (!isValid) return;
+
+            const loginBtn = document.getElementById('loginBtn');
+            const originalText = loginBtn.innerHTML;
+            loginBtn.innerHTML = '<span class="loading"></span> Logging in...';
+            loginBtn.disabled = true;
+
+            fetch('auth.php', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+                body: `action=login&email=${encodeURIComponent(email)}&password=${encodeURIComponent(password)}`
+            })
+            .then(res => {
+                if (!res.ok) {
+                    throw new Error(`HTTP error! status: ${res.status}`);
+                }
+                return res.json();
+            })
+            .then(data => {
+                loginBtn.innerHTML = originalText;
+                loginBtn.disabled = false;
+                
+                if (data.status === 'success') {
+                    showPopup(data.message, true);
+                    setTimeout(() => {
+                        if (data.role === "student") {
+                            window.location.href = "../main/student/index.html";
+                        } else if (data.role === "teacher") {
+                            window.location.href = "../main/teacher/index.html";
+                        } else if (data.role === "parent") {
+                            window.location.href = "../main/parent/index.html";
+                        } else if (data.role === "admin") {
+                            window.location.href = "../main/admin/index.html";
+                        } else {
+                            window.location.href = "../main/index.html";
+                        }
+                    }, 1500);
+                } else {
+                    showPopup(data.message, false);
+                }
+            })
+            .catch(err => {
+                loginBtn.innerHTML = originalText;
+                loginBtn.disabled = false;
+                console.error('Login error:', err);
+                showPopup('Connection error. Please check your internet connection and try again.', false);
+            });
+        }
+
+        // --- Signup (Initial step) ---
+        function handleSignup() {
+            resetValidations();
+            const name = document.getElementById('signupName').value.trim();
+            const email = document.getElementById('signupEmail').value.trim();
+            const password = document.getElementById('signupPassword').value;
+            let isValid = true;
+
+            if (!name.trim()) {
+                showError('signupName', 'signupNameError', 'Please enter your full name');
+                isValid = false;
+            }
+            if (!validateEmail(email)) {
+                showError('signupEmail', 'signupEmailError', 'Please enter a valid email address');
+                isValid = false;
+            }
+            if (!validatePassword(password)) {
+                showError('signupPassword', 'signupPasswordError', 'Password must be at least 8 characters');
+                isValid = false;
+            }
+            if (!selectedRole) {
+                document.getElementById('roleError').style.display = 'block';
+                isValid = false;
+            }
+            if (!isValid) return;
+
+            // Store basic signup data
+            tempSignupData = { name, email, password, role: selectedRole };
+
+            // Special handling for admin role
+            if (selectedRole === 'admin') {
+                showAdminVerificationPopup();
+                return;
+            }
+
+            // Proceed to role-specific details popup for other roles
+            if (selectedRole === 'teacher') {
+                showTeacherDetailsPopup();
+            } else if (selectedRole === 'student') {
+                showStudentDetailsPopup();
+            } else if (selectedRole === 'parent') {
+                showParentDetailsPopup();
+            }
+        }
+
+        // --- Role-specific Popups ---
+        function closeRolePopup(popupId) {
+            document.getElementById(popupId).style.display = 'none';
+            resetValidations();
+        }
+
+        // Fetch courses with duration info
+        async function fetchCourses() {
+            try {
+                const response = await fetch('auth.php', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+                    body: 'action=get_courses_subjects'
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                if (data.status === 'success') {
+                    return data.courses;
+                } else {
+                    showPopup(data.message, false);
+                    return [];
+                }
+            } catch (error) {
+                console.error('Fetch courses error:', error);
+                showPopup('Failed to fetch courses. Please check your connection.', false);
+                return [];
+            }
+        }
+
+        // Fetch subjects for a given course_id
+        async function fetchSubjectsByCourse(courseId) {
+            try {
+                const response = await fetch('auth.php', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+                    body: `action=get_subjects_by_course&course_id=${encodeURIComponent(courseId)}`
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                if (data.status === 'success') {
+                    return data.subjects;
+                } else {
+                    showPopup(data.message, false);
+                    return [];
+                }
+            } catch (error) {
+                console.error('Fetch subjects error:', error);
+                showPopup('Failed to fetch subjects. Please check your connection.', false);
+                return [];
+            }
+        }
+
+        async function showTeacherDetailsPopup() {
+            resetValidations();
+            const popup = document.getElementById('teacherDetailsPopup');
+            popup.style.display = 'flex';
+
+            const courses = await fetchCourses();
+
+            const courseSelect = document.getElementById('teacherCourse');
+            courseSelect.innerHTML = '<option value="">Select Course</option>';
+            courses.forEach(course => {
+                const option = document.createElement('option');
+                option.value = course.id;
+                option.textContent = course.name;
+                courseSelect.appendChild(option);
+            });
+
+            const subjectSelect = document.getElementById('teacherSubject');
+            subjectSelect.innerHTML = '<option value="">Select Subject</option>';
+
+            // When course changes, fetch subjects for that course
+            courseSelect.onchange = async function() {
+                const selectedCourseId = this.value;
+                subjectSelect.innerHTML = '<option value="">Loading subjects...</option>';
+                if (selectedCourseId) {
+                    const subjects = await fetchSubjectsByCourse(selectedCourseId);
+                    subjectSelect.innerHTML = '<option value="">Select Subject</option>';
+                    subjects.forEach(subject => {
+                        const option = document.createElement('option');
+                        option.value = subject.id;
+                        option.textContent = subject.name;
+                        subjectSelect.appendChild(option);
+                    });
+                } else {
+                    subjectSelect.innerHTML = '<option value="">Select Subject</option>';
+                }
+            };
+        }
+
+        async function showStudentDetailsPopup() {
+            resetValidations();
+            const popup = document.getElementById('studentDetailsPopup');
+            popup.style.display = 'flex';
+
+            const courses = await fetchCourses();
+
+            const courseSelect = document.getElementById('studentCourse');
+            courseSelect.innerHTML = '<option value="">Select Course</option>';
+            courses.forEach(course => {
+                const option = document.createElement('option');
+                option.value = course.id;
+                option.textContent = course.name;
+                option.dataset.durationYears = course.duration_years;
+                courseSelect.appendChild(option);
+            });
+
+            const yearSelect = document.getElementById('studentYear');
+            
+            // When course changes, update year options based on course duration
+            courseSelect.onchange = function() {
+                const selectedOption = this.options[this.selectedIndex];
+                const durationYears = selectedOption.dataset.durationYears;
+                
+                yearSelect.innerHTML = '<option value="">Select Year</option>';
+                
+                if (durationYears) {
+                    const maxYears = parseInt(durationYears);
+                    for (let i = 1; i <= maxYears; i++) {
+                        const option = document.createElement('option');
+                        option.value = i;
+                        option.textContent = `${i}${i === 1 ? 'st' : i === 2 ? 'nd' : i === 3 ? 'rd' : 'th'} Year`;
+                        yearSelect.appendChild(option);
+                    }
+                }
+            };
+        }
+
+        function showParentDetailsPopup() {
+            resetValidations();
+            document.getElementById('parentDetailsPopup').style.display = 'flex';
+        }
+
+        // --- Final Signup (after role-specific details) ---
+        function handleRoleSpecificSignup() {
+            resetValidations();
+            let isValid = true;
+            let roleSpecificData = {};
+            let submitBtn;
+            let popupId;
+
+            if (tempSignupData.role === 'teacher') {
+                const courseId = document.getElementById('teacherCourse').value;
+                const subjectId = document.getElementById('teacherSubject').value;
+                submitBtn = document.getElementById('teacherDetailsBtn');
+                popupId = 'teacherDetailsPopup';
+
+                if (!courseId) {
+                    showError('teacherCourse', 'teacherCourseError', 'Please select a course');
+                    isValid = false;
+                }
+                if (!subjectId) {
+                    showError('teacherSubject', 'teacherSubjectError', 'Please select a subject');
+                    isValid = false;
+                }
+                roleSpecificData = { course_id: courseId, subject_id: subjectId };
+
+            } else if (tempSignupData.role === 'student') {
+                const courseId = document.getElementById('studentCourse').value;
+                const year = document.getElementById('studentYear').value;
+                submitBtn = document.getElementById('studentDetailsBtn');
+                popupId = 'studentDetailsPopup';
+
+                if (!courseId) {
+                    showError('studentCourse', 'studentCourseError', 'Please select a course');
+                    isValid = false;
+                }
+                if (!year) {
+                    showError('studentYear', 'studentYearError', 'Please select a year');
+                    isValid = false;
+                }
+                roleSpecificData = { course_id: courseId, year: year };
+
+            } else if (tempSignupData.role === 'parent') {
+                const studentId = document.getElementById('parentStudentId').value;
+                const relation = document.getElementById('parentRelation').value;
+                const phone = document.getElementById('parentPhone').value;
+                const address = document.getElementById('parentAddress').value;
+                submitBtn = document.getElementById('parentDetailsBtn');
+                popupId = 'parentDetailsPopup';
+
+                if (!studentId || isNaN(studentId) || parseInt(studentId) <= 0) {
+                    showError('parentStudentId', 'parentStudentIdError', 'Please enter a valid student ID');
+                    isValid = false;
+                }
+                if (!relation) {
+                    showError('parentRelation', 'parentRelationError', 'Please select a relation');
+                    isValid = false;
+                }
+                roleSpecificData = { student_id: studentId, relation: relation, phone: phone, address: address };
+            } else if (tempSignupData.role === 'admin') {
+                // No extra validation for admin, but use signup button for loading state
+                submitBtn = document.getElementById('signupBtn');
+                popupId = null;
+            }
+
+            if (!isValid) return;
+
+            const originalText = submitBtn ? submitBtn.innerHTML : '';
+            if (submitBtn) {
+                submitBtn.innerHTML = '<span class="loading"></span> Creating account...';
+                submitBtn.disabled = true;
+            }
+
+            // Combine basic and role-specific data
+            const finalSignupData = {
+                action: 'signup',
+                ...tempSignupData,
+                ...roleSpecificData
+            };
+
+            // Convert to URL-encoded string
+            const formData = new URLSearchParams();
+            for (const key in finalSignupData) {
+                formData.append(key, finalSignupData[key]);
+            }
+
+            fetch('auth.php', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+                body: formData.toString()
+            })
+            .then(res => {
+                if (!res.ok) {
+                    throw new Error(`HTTP error! status: ${res.status}`);
+                }
+                return res.json();
+            })
+            .then(data => {
+                if (submitBtn) {
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                }
+                
+                if (data.status === 'success') {
+                    if (popupId) {
+                        closeRolePopup(popupId);
+                    }
+                    showPopup(data.message, true);
+                    
+                    // Reset main signup form
+                    document.getElementById('signupName').value = '';
+                    document.getElementById('signupEmail').value = '';
+                    document.getElementById('signupPassword').value = '';
+                    document.querySelectorAll('.role-option').forEach(option => option.classList.remove('selected'));
+                    selectedRole = null;
+                    tempSignupData = {};
+
+                    // Role-based redirection
+                    setTimeout(() => {
+                        if (data.role === "student") {
+                            window.location.href = "../main/student/index.html";
+                        } else if (data.role === "teacher") {
+                            window.location.href = "../main/teacher/index.html";
+                        } else if (data.role === "parent") {
+                            window.location.href = "../main/parent/index.html";
+                        } else if (data.role === "admin") {
+                            window.location.href = "../main/admin/index.html";
+                        } else {
+                            window.location.href = "../main/index.html";
+                        }
+                    }, 1500);
+                } else {
+                    showPopup(data.message, false);
+                }
+            })
+            .catch(err => {
+                if (submitBtn) {
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                }
+                console.error('Signup error:', err);
+                showPopup('Connection error. Please check your internet connection and try again.', false);
+            });
+        }
+
+        // --- Forgot Password ---
+        function showForgotPasswordPopup() {
+            document.getElementById('forgotPopup').style.display = 'flex';
+        }
+
+        function closeForgotPopup() {
+            document.getElementById('forgotPopup').style.display = 'none';
+        }
+
+        // --- Event listeners ---
+        document.addEventListener('DOMContentLoaded', function() {
+            document.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    if (currentForm === 'login') handleLogin();
+                    else if (currentForm === 'signup' && !document.querySelector('.overlay[style*="display: flex"]')) {
+                        handleSignup();
+                    }
+                }
+            });
+
+            document.querySelectorAll('input, select').forEach(input => {
+                input.addEventListener('focus', function() {
+                    const errorElement = this.parentElement.querySelector('.error-message');
+                    if (errorElement) {
+                        errorElement.style.display = 'none';
+                    }
+                    this.classList.remove('error');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

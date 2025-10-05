@@ -1,0 +1,1129 @@
+-- Insert Classes (1st to 12th)
+INSERT INTO courses (course_name, course_code, duration_years) VALUES
+('Class 1', 'CLS1', 1),
+('Class 2', 'CLS2', 1),
+('Class 3', 'CLS3', 1),
+('Class 4', 'CLS4', 1),
+('Class 5', 'CLS5', 1),
+('Class 6', 'CLS6', 1),
+('Class 7', 'CLS7', 1),
+('Class 8', 'CLS8', 1),
+('Class 9', 'CLS9', 1),
+('Class 10', 'CLS10', 1),
+('Class 11 - Science', 'CLS11SCI', 1),
+('Class 11 - Commerce', 'CLS11COM', 1),
+('Class 11 - Arts', 'CLS11ART', 1),
+('Class 12 - Science', 'CLS12SCI', 1),
+('Class 12 - Commerce', 'CLS12COM', 1),
+('Class 12 - Arts', 'CLS12ART', 1);
+
+-- ============================================
+-- CLASS 1 SUBJECTS (course_id = 1)
+-- ============================================
+INSERT INTO subjects (course_id, subject_name, subject_code, semester) VALUES
+(1, 'English', 'CLS1-ENG', 1),
+(1, 'Mathematics', 'CLS1-MAT', 1),
+(1, 'Environmental Studies', 'CLS1-EVS', 1),
+(1, 'Hindi', 'CLS1-HIN', 1),
+(1, 'General Knowledge', 'CLS1-GK', 1),
+(1, 'Drawing & Craft', 'CLS1-ART', 1),
+(1, 'Physical Education', 'CLS1-PE', 1);
+
+-- ============================================
+-- CLASS 2 SUBJECTS (course_id = 2)
+-- ============================================
+INSERT INTO subjects (course_id, subject_name, subject_code, semester) VALUES
+(2, 'English', 'CLS2-ENG', 1),
+(2, 'Mathematics', 'CLS2-MAT', 1),
+(2, 'Environmental Studies', 'CLS2-EVS', 1),
+(2, 'Hindi', 'CLS2-HIN', 1),
+(2, 'General Knowledge', 'CLS2-GK', 1),
+(2, 'Drawing & Craft', 'CLS2-ART', 1),
+(2, 'Physical Education', 'CLS2-PE', 1);
+
+-- ============================================
+-- CLASS 3 SUBJECTS (course_id = 3)
+-- ============================================
+INSERT INTO subjects (course_id, subject_name, subject_code, semester) VALUES
+(3, 'English', 'CLS3-ENG', 1),
+(3, 'Mathematics', 'CLS3-MAT', 1),
+(3, 'Environmental Studies', 'CLS3-EVS', 1),
+(3, 'Hindi', 'CLS3-HIN', 1),
+(3, 'Computer Science', 'CLS3-CS', 1),
+(3, 'General Knowledge', 'CLS3-GK', 1),
+(3, 'Drawing & Craft', 'CLS3-ART', 1),
+(3, 'Physical Education', 'CLS3-PE', 1);
+
+-- ============================================
+-- CLASS 4 SUBJECTS (course_id = 4)
+-- ============================================
+INSERT INTO subjects (course_id, subject_name, subject_code, semester) VALUES
+(4, 'English', 'CLS4-ENG', 1),
+(4, 'Mathematics', 'CLS4-MAT', 1),
+(4, 'Environmental Studies', 'CLS4-EVS', 1),
+(4, 'Hindi', 'CLS4-HIN', 1),
+(4, 'Computer Science', 'CLS4-CS', 1),
+(4, 'General Knowledge', 'CLS4-GK', 1),
+(4, 'Drawing & Craft', 'CLS4-ART', 1),
+(4, 'Physical Education', 'CLS4-PE', 1);
+
+-- ============================================
+-- CLASS 5 SUBJECTS (course_id = 5)
+-- ============================================
+INSERT INTO subjects (course_id, subject_name, subject_code, semester) VALUES
+(5, 'English', 'CLS5-ENG', 1),
+(5, 'Mathematics', 'CLS5-MAT', 1),
+(5, 'Science', 'CLS5-SCI', 1),
+(5, 'Social Studies', 'CLS5-SST', 1),
+(5, 'Hindi', 'CLS5-HIN', 1),
+(5, 'Computer Science', 'CLS5-CS', 1),
+(5, 'General Knowledge', 'CLS5-GK', 1),
+(5, 'Drawing & Craft', 'CLS5-ART', 1),
+(5, 'Physical Education', 'CLS5-PE', 1);
+
+-- ============================================
+-- CLASS 6 SUBJECTS (course_id = 6)
+-- ============================================
+INSERT INTO subjects (course_id, subject_name, subject_code, semester) VALUES
+(6, 'English', 'CLS6-ENG', 1),
+(6, 'Mathematics', 'CLS6-MAT', 1),
+(6, 'Science', 'CLS6-SCI', 1),
+(6, 'Social Science', 'CLS6-SST', 1),
+(6, 'Hindi', 'CLS6-HIN', 1),
+(6, 'Sanskrit', 'CLS6-SAN', 1),
+(6, 'Computer Science', 'CLS6-CS', 1),
+(6, 'Physical Education', 'CLS6-PE', 1),
+(6, 'Art & Craft', 'CLS6-ART', 1);
+
+-- ============================================
+-- CLASS 7 SUBJECTS (course_id = 7)
+-- ============================================
+INSERT INTO subjects (course_id, subject_name, subject_code, semester) VALUES
+(7, 'English', 'CLS7-ENG', 1),
+(7, 'Mathematics', 'CLS7-MAT', 1),
+(7, 'Science', 'CLS7-SCI', 1),
+(7, 'Social Science', 'CLS7-SST', 1),
+(7, 'Hindi', 'CLS7-HIN', 1),
+(7, 'Sanskrit', 'CLS7-SAN', 1),
+(7, 'Computer Science', 'CLS7-CS', 1),
+(7, 'Physical Education', 'CLS7-PE', 1),
+(7, 'Art & Craft', 'CLS7-ART', 1);
+
+-- ============================================
+-- CLASS 8 SUBJECTS (course_id = 8)
+-- ============================================
+INSERT INTO subjects (course_id, subject_name, subject_code, semester) VALUES
+(8, 'English', 'CLS8-ENG', 1),
+(8, 'Mathematics', 'CLS8-MAT', 1),
+(8, 'Science', 'CLS8-SCI', 1),
+(8, 'Social Science', 'CLS8-SST', 1),
+(8, 'Hindi', 'CLS8-HIN', 1),
+(8, 'Sanskrit', 'CLS8-SAN', 1),
+(8, 'Computer Science', 'CLS8-CS', 1),
+(8, 'Physical Education', 'CLS8-PE', 1),
+(8, 'Art & Craft', 'CLS8-ART', 1);
+
+-- ============================================
+-- CLASS 9 SUBJECTS (course_id = 9)
+-- ============================================
+INSERT INTO subjects (course_id, subject_name, subject_code, semester) VALUES
+(9, 'English Language & Literature', 'CLS9-ENG', 1),
+(9, 'Mathematics', 'CLS9-MAT', 1),
+(9, 'Science', 'CLS9-SCI', 1),
+(9, 'Social Science', 'CLS9-SST', 1),
+(9, 'Hindi Course A', 'CLS9-HIN', 1),
+(9, 'Information Technology', 'CLS9-IT', 1),
+(9, 'Physical Education', 'CLS9-PE', 1),
+(9, 'Sanskrit/French/German (Optional)', 'CLS9-LANG', 1);
+
+-- ============================================
+-- CLASS 10 SUBJECTS (course_id = 10)
+-- ============================================
+INSERT INTO subjects (course_id, subject_name, subject_code, semester) VALUES
+(10, 'English Language & Literature', 'CLS10-ENG', 1),
+(10, 'Mathematics', 'CLS10-MAT', 1),
+(10, 'Science', 'CLS10-SCI', 1),
+(10, 'Social Science', 'CLS10-SST', 1),
+(10, 'Hindi Course A', 'CLS10-HIN', 1),
+(10, 'Information Technology', 'CLS10-IT', 1),
+(10, 'Physical Education', 'CLS10-PE', 1),
+(10, 'Sanskrit/French/German (Optional)', 'CLS10-LANG', 1);
+
+-- ============================================
+-- CLASS 11 - SCIENCE STREAM (course_id = 11)
+-- ============================================
+INSERT INTO subjects (course_id, subject_name, subject_code, semester) VALUES
+(11, 'English', 'CLS11SCI-ENG', 1),
+(11, 'Physics', 'CLS11SCI-PHY', 1),
+(11, 'Chemistry', 'CLS11SCI-CHE', 1),
+(11, 'Mathematics', 'CLS11SCI-MAT', 1),
+(11, 'Biology/Computer Science', 'CLS11SCI-BIO', 1),
+(11, 'Physical Education', 'CLS11SCI-PE', 1);
+
+-- ============================================
+-- CLASS 11 - COMMERCE STREAM (course_id = 12)
+-- ============================================
+INSERT INTO subjects (course_id, subject_name, subject_code, semester) VALUES
+(12, 'English', 'CLS11COM-ENG', 1),
+(12, 'Accountancy', 'CLS11COM-ACC', 1),
+(12, 'Business Studies', 'CLS11COM-BS', 1),
+(12, 'Economics', 'CLS11COM-ECO', 1),
+(12, 'Mathematics/Informatics Practices', 'CLS11COM-MAT', 1),
+(12, 'Physical Education', 'CLS11COM-PE', 1);
+
+-- ============================================
+-- CLASS 11 - ARTS STREAM (course_id = 13)
+-- ============================================
+INSERT INTO subjects (course_id, subject_name, subject_code, semester) VALUES
+(13, 'English', 'CLS11ART-ENG', 1),
+(13, 'History', 'CLS11ART-HIS', 1),
+(13, 'Political Science', 'CLS11ART-POL', 1),
+(13, 'Geography/Economics', 'CLS11ART-GEO', 1),
+(13, 'Sociology/Psychology', 'CLS11ART-SOC', 1),
+(13, 'Hindi/Sanskrit', 'CLS11ART-HIN', 1),
+(13, 'Physical Education', 'CLS11ART-PE', 1);
+
+-- ============================================
+-- CLASS 12 - SCIENCE STREAM (course_id = 14)
+-- ============================================
+INSERT INTO subjects (course_id, subject_name, subject_code, semester) VALUES
+(14, 'English', 'CLS12SCI-ENG', 1),
+(14, 'Physics', 'CLS12SCI-PHY', 1),
+(14, 'Chemistry', 'CLS12SCI-CHE', 1),
+(14, 'Mathematics', 'CLS12SCI-MAT', 1),
+(14, 'Biology/Computer Science', 'CLS12SCI-BIO', 1),
+(14, 'Physical Education', 'CLS12SCI-PE', 1);
+
+-- ============================================
+-- CLASS 12 - COMMERCE STREAM (course_id = 15)
+-- ============================================
+INSERT INTO subjects (course_id, subject_name, subject_code, semester) VALUES
+(15, 'English', 'CLS12COM-ENG', 1),
+(15, 'Accountancy', 'CLS12COM-ACC', 1),
+(15, 'Business Studies', 'CLS12COM-BS', 1),
+(15, 'Economics', 'CLS12COM-ECO', 1),
+(15, 'Mathematics/Informatics Practices', 'CLS12COM-MAT', 1),
+(15, 'Physical Education', 'CLS12COM-PE', 1);
+
+-- ============================================
+-- CLASS 12 - ARTS STREAM (course_id = 16)
+-- ============================================
+-- ============================================
+-- CLASS 12 - ARTS STREAM (course_id = 16)
+-- ============================================
+INSERT INTO subjects (course_id, subject_name, subject_code, semester) VALUES
+(16, 'English', 'CLS12ART-ENG', 1),
+(16, 'History', 'CLS12ART-HIS', 1),
+(16, 'Political Science', 'CLS12ART-POL', 1),
+(16, 'Geography/Economics', 'CLS12ART-GEO', 1),
+(16, 'Sociology/Psychology', 'CLS12ART-SOC', 1),
+(16, 'Hindi/Sanskrit', 'CLS12ART-HIN', 1),
+(16, 'Physical Education', 'CLS12ART-PE', 1);
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+-- Step 1: Insert all 160 users first
+INSERT INTO users (id, name, email, password, role) VALUES
+(1, 'Aarav Sharma', 'aarav.sharma@school.com', '12345', 'student'),
+(2, 'Ishita Verma', 'ishita.verma@school.com', '12345', 'student'),
+(3, 'Rohan Patel', 'rohan.patel@school.com', '12345', 'student'),
+(4, 'Simran Kaur', 'simran.kaur@school.com', '12345', 'student'),
+(5, 'Arjun Singh', 'arjun.singh@school.com', '12345', 'student'),
+(6, 'Neha Gupta', 'neha.gupta@school.com', '12345', 'student'),
+(7, 'Rahul Mehta', 'rahul.mehta@school.com', '12345', 'student'),
+(8, 'Priya Nair', 'priya.nair@school.com', '12345', 'student'),
+(9, 'Kabir Malhotra', 'kabir.malhotra@school.com', '12345', 'student'),
+(10, 'Ananya Joshi', 'ananya.joshi@school.com', '12345', 'student'),
+(11, 'Manav Kapoor', 'manav.kapoor@school.com', '12345', 'student'),
+(12, 'Sanya Reddy', 'sanya.reddy@school.com', '12345', 'student'),
+(13, 'Kunal Bansal', 'kunal.bansal@school.com', '12345', 'student'),
+(14, 'Meera Desai', 'meera.desai@school.com', '12345', 'student'),
+(15, 'Varun Saxena', 'varun.saxena@school.com', '12345', 'student'),
+(16, 'Tanya Roy', 'tanya.roy@school.com', '12345', 'student'),
+(17, 'Devansh Choudhary', 'devansh.choudhary@school.com', '12345', 'student'),
+(18, 'Ritika Jain', 'ritika.jain@school.com', '12345', 'student'),
+(19, 'Aditya Yadav', 'aditya.yadav@school.com', '12345', 'student'),
+(20, 'Pooja Kulkarni', 'pooja.kulkarni@school.com', '12345', 'student'),
+(21, 'Sahil Agarwal', 'sahil.agarwal@school.com', '12345', 'student'),
+(22, 'Sneha Choudhary', 'sneha.choudhary@school.com', '12345', 'student'),
+(23, 'Karan Sethi', 'karan.sethi@school.com', '12345', 'student'),
+(24, 'Nisha Kapoor', 'nisha.kapoor@school.com', '12345', 'student'),
+(25, 'Harsh Vardhan', 'harsh.vardhan@school.com', '12345', 'student'),
+(26, 'Avni Trivedi', 'avni.trivedi@school.com', '12345', 'student'),
+(27, 'Mohit Sharma', 'mohit.sharma@school.com', '12345', 'student'),
+(28, 'Riya Jain', 'riya.jain@school.com', '12345', 'student'),
+(29, 'Aayush Khanna', 'aayush.khanna@school.com', '12345', 'student'),
+(30, 'Shreya Das', 'shreya.das@school.com', '12345', 'student'),
+(31, 'Vivek Chauhan', 'vivek.chauhan@school.com', '12345', 'student'),
+(32, 'Kanika Luthra', 'kanika.luthra@school.com', '12345', 'student'),
+(33, 'Raghav Malhotra', 'raghav.malhotra@school.com', '12345', 'student'),
+(34, 'Anjali Menon', 'anjali.menon@school.com', '12345', 'student'),
+(35, 'Naman Tiwari', 'naman.tiwari@school.com', '12345', 'student'),
+(36, 'Divya Shetty', 'divya.shetty@school.com', '12345', 'student'),
+(37, 'Yash Goel', 'yash.goel@school.com', '12345', 'student'),
+(38, 'Srishti Sharma', 'srishti.sharma@school.com', '12345', 'student'),
+(39, 'Arnav Joshi', 'arnav.joshi@school.com', '12345', 'student'),
+(40, 'Pallavi Kulkarni', 'pallavi.kulkarni@school.com', '12345', 'student'),
+(41, 'Dev Kapoor', 'dev.kapoor@school.com', '12345', 'student'),
+(42, 'Isha Nair', 'isha.nair@school.com', '12345', 'student'),
+(43, 'Rudra Gupta', 'rudra.gupta@school.com', '12345', 'student'),
+(44, 'Mitali Reddy', 'mitali.reddy@school.com', '12345', 'student'),
+(45, 'Saurabh Saxena', 'saurabh.saxena@school.com', '12345', 'student'),
+(46, 'Aditi Mishra', 'aditi.mishra@school.com', '12345', 'student'),
+(47, 'Parth Yadav', 'parth.yadav@school.com', '12345', 'student'),
+(48, 'Snehal Desai', 'snehal.desai@school.com', '12345', 'student'),
+(49, 'Ritik Agarwal', 'ritik.agarwal@school.com', '12345', 'student'),
+(50, 'Anushka Tiwari', 'anushka.tiwari@school.com', '12345', 'student'),
+(51, 'Keshav Jain', 'keshav.jain@school.com', '12345', 'student'),
+(52, 'Bhavna Mehta', 'bhavna.mehta@school.com', '12345', 'student'),
+(53, 'Lakshya Bansal', 'lakshya.bansal@school.com', '12345', 'student'),
+(54, 'Radhika Roy', 'radhika.roy@school.com', '12345', 'student'),
+(55, 'Aryan Tripathi', 'aryan.tripathi@school.com', '12345', 'student'),
+(56, 'Muskan Kapoor', 'muskan.kapoor@school.com', '12345', 'student'),
+(57, 'Dhruv Chaturvedi', 'dhruv.chaturvedi@school.com', '12345', 'student'),
+(58, 'Tanvi Joshi', 'tanvi.joshi@school.com', '12345', 'student'),
+(59, 'Shivam Chauhan', 'shivam.chauhan@school.com', '12345', 'student'),
+(60, 'Aarohi Menon', 'aarohi.menon@school.com', '12345', 'student'),
+(61, 'Krishna Patel', 'krishna.patel@school.com', '12345', 'student'),
+(62, 'Radhika Sharma', 'radhika.sharma@school.com', '12345', 'student'),
+(63, 'Aman Yadav', 'aman.yadav@school.com', '12345', 'student'),
+(64, 'Sneha Malhotra', 'sneha.malhotra@school.com', '12345', 'student'),
+(65, 'Ritesh Nair', 'ritesh.nair@school.com', '12345', 'student'),
+(66, 'Tanya Jain', 'tanya.jain@school.com', '12345', 'student'),
+(67, 'Vikram Singh', 'vikram.singh@school.com', '12345', 'student'),
+(68, 'Nidhi Verma', 'nidhi.verma@school.com', '12345', 'student'),
+(69, 'Satyam Reddy', 'satyam.reddy@school.com', '12345', 'student'),
+(70, 'Ankita Desai', 'ankita.desai@school.com', '12345', 'student'),
+(71, 'Rohan Kapoor', 'rohan.kapoor@school.com', '12345', 'student'),
+(72, 'Aisha Mehta', 'aisha.mehta@school.com', '12345', 'student'),
+(73, 'Kartik Bansal', 'kartik.bansal@school.com', '12345', 'student'),
+(74, 'Shruti Roy', 'shruti.roy@school.com', '12345', 'student'),
+(75, 'Nikhil Saxena', 'nikhil.saxena@school.com', '12345', 'student'),
+(76, 'Pooja Menon', 'pooja.menon@school.com', '12345', 'student'),
+(77, 'Ashish Tiwari', 'ashish.tiwari@school.com', '12345', 'student'),
+(78, 'Shreya Dubey', 'shreya.dubey@school.com', '12345', 'student'),
+(79, 'Rajeev Choudhary', 'rajeev.choudhary@school.com', '12345', 'student'),
+(80, 'Kanika Goel', 'kanika.goel@school.com', '12345', 'student'),
+(81, 'Siddharth Sharma', 'siddharth.sharma@school.com', '12345', 'student'),
+(82, 'Ritika Agarwal', 'ritika.agarwal@school.com', '12345', 'student'),
+(83, 'Naveen Gupta', 'naveen.gupta@school.com', '12345', 'student'),
+(84, 'Meenal Kapoor', 'meenal.kapoor@school.com', '12345', 'student'),
+(85, 'Kartik Verma', 'kartik.verma@school.com', '12345', 'student'),
+(86, 'Aarohi Sethi', 'aarohi.sethi@school.com', '12345', 'student'),
+(87, 'Manish Tiwari', 'manish.tiwari@school.com', '12345', 'student'),
+(88, 'Khushi Nair', 'khushi.nair@school.com', '12345', 'student'),
+(89, 'Pranav Malhotra', 'pranav.malhotra@school.com', '12345', 'student'),
+(90, 'Ishita Roy', 'ishita.roy@school.com', '12345', 'student'),
+(91, 'Rohit Chauhan', 'rohit.chauhan@school.com', '12345', 'student'),
+(92, 'Pallavi Mishra', 'pallavi.mishra@school.com', '12345', 'student'),
+(93, 'Arvind Yadav', 'arvind.yadav@school.com', '12345', 'student'),
+(94, 'Mona Reddy', 'mona.reddy@school.com', '12345', 'student'),
+(95, 'Vikas Saxena', 'vikas.saxena@school.com', '12345', 'student'),
+(96, 'Rashi Jain', 'rashi.jain@school.com', '12345', 'student'),
+(97, 'Rohit Goel', 'rohit.goel@school.com', '12345', 'student'),
+(98, 'Ankita Kulkarni', 'ankita.kulkarni@school.com', '12345', 'student'),
+(99, 'Raj Malhotra', 'raj.malhotra@school.com', '12345', 'student'),
+(100, 'Sneha Tripathi', 'sneha.tripathi@school.com', '12345', 'student'),
+(101, 'Diya Patel', 'diya.patel@school.com', '12345', 'student'),
+(102, 'Rohan Gupta', 'rohan.gupta@school.com', '12345', 'student'),
+(103, 'Ananya Singh', 'ananya.singh@school.com', '12345', 'student'),
+(104, 'Arjun Verma', 'arjun.verma@school.com', '12345', 'student'),
+(105, 'Isha Reddy', 'isha.reddy@school.com', '12345', 'student'),
+(106, 'Kabir Joshi', 'kabir.joshi@school.com', '12345', 'student'),
+(107, 'Saanvi Kumar', 'saanvi.kumar@school.com', '12345', 'student'),
+(108, 'Vivaan Mehta', 'vivaan.mehta@school.com', '12345', 'student'),
+(109, 'Anika Iyer', 'anika.iyer@school.com', '12345', 'student'),
+(110, 'Advait Desai', 'advait.desai@school.com', '12345', 'student'),
+(111, 'Myra Bhatt', 'myra.bhatt@school.com', '12345', 'student'),
+(112, 'Dhruv Malhotra', 'dhruv.malhotra@school.com', '12345', 'student'),
+(113, 'Aadhya Nair', 'aadhya.nair@school.com', '12345', 'student'),
+(114, 'Vihaan Kapoor', 'vihaan.kapoor@school.com', '12345', 'student'),
+(115, 'Kiara Chatterjee', 'kiara.chatterjee@school.com', '12345', 'student'),
+(116, 'Reyansh Agarwal', 'reyansh.agarwal@school.com', '12345', 'student'),
+(117, 'Navya Khanna', 'navya.khanna@school.com', '12345', 'student'),
+(118, 'Atharv Saxena', 'atharv.saxena@school.com', '12345', 'student'),
+(119, 'Riya Pandey', 'riya.pandey@school.com', '12345', 'student'),
+(120, 'Aditya Sharma', 'aditya.sharma@school.com', '12345', 'student'),
+(121, 'Priya Mehta', 'priya.mehta@school.com', '12345', 'student'),
+(122, 'Kartik Singh', 'kartik.singh@school.com', '12345', 'student'),
+(123, 'Sneha Reddy', 'sneha.reddy@school.com', '12345', 'student'),
+(124, 'Ayaan Khan', 'ayaan.khan@school.com', '12345', 'student'),
+(125, 'Tara Iyer', 'tara.iyer@school.com', '12345', 'student'),
+(126, 'Siddharth Verma', 'siddharth.verma@school.com', '12345', 'student'),
+(127, 'Meera Nair', 'meera.nair@school.com', '12345', 'student'),
+(128, 'Arnav Gupta', 'arnav.gupta@school.com', '12345', 'student'),
+(129, 'Kavya Desai', 'kavya.desai@school.com', '12345', 'student'),
+(130, 'Ishaan Kapoor', 'ishaan.kapoor@school.com', '12345', 'student'),
+(131, 'Nisha Joshi', 'nisha.joshi@school.com', '12345', 'student'),
+(132, 'Pranav Kumar', 'pranav.kumar@school.com', '12345', 'student'),
+(133, 'Aanya Malhotra', 'aanya.malhotra@school.com', '12345', 'student'),
+(134, 'Karan Bhatt', 'karan.bhatt@school.com', '12345', 'student'),
+(135, 'Tanvi Saxena', 'tanvi.saxena@school.com', '12345', 'student'),
+(136, 'Yash Agarwal', 'yash.agarwal@school.com', '12345', 'student'),
+(137, 'Diya Khanna', 'diya.khanna@school.com', '12345', 'student'),
+(138, 'Vedant Pandey', 'vedant.pandey@school.com', '12345', 'student'),
+(139, 'Sanya Chatterjee', 'sanya.chatterjee@school.com', '12345', 'student'),
+(140, 'Harsh Bansal', 'harsh.bansal@school.com', '12345', 'student'),
+(141, 'Ritika Roy', 'ritika.roy@school.com', '12345', 'student'),
+(142, 'Aarav Tiwari', 'aarav.tiwari@school.com', '12345', 'student'),
+(143, 'Anvi Mishra', 'anvi.mishra@school.com', '12345', 'student'),
+(144, 'Raghav Goel', 'raghav.goel@school.com', '12345', 'student'),
+(145, 'Shreya Menon', 'shreya.menon@school.com', '12345', 'student'),
+(146, 'Aryan Sethi', 'aryan.sethi@school.com', '12345', 'student'),
+(147, 'Isha Choudhary', 'isha.choudhary@school.com', '12345', 'student'),
+(148, 'Veer Yadav', 'veer.yadav@school.com', '12345', 'student'),
+(149, 'Mira Kulkarni', 'mira.kulkarni@school.com', '12345', 'student'),
+(150, 'Shaurya Dubey', 'shaurya.dubey@school.com', '12345', 'student'),
+(151, 'Ritu Tripathi', 'ritu.tripathi@school.com', '12345', 'student'),
+(152, 'Nikhil Bose', 'nikhil.bose@school.com', '12345', 'student'),
+(153, 'Pooja Sinha', 'pooja.sinha@school.com', '12345', 'student'),
+(154, 'Devansh Chauhan', 'devansh.chauhan@school.com', '12345', 'student'),
+(155, 'Aditi Pillai', 'aditi.pillai@school.com', '12345', 'student'),
+(156, 'Lakshya Jain', 'lakshya.jain@school.com', '12345', 'student'),
+(157, 'Suhana Das', 'suhana.das@school.com', '12345', 'student'),
+(158, 'Krish Rao', 'krish.rao@school.com', '12345', 'student'),
+(159, 'Anushka Sharma', 'anushka.sharma@school.com', '12345', 'student'),
+(160, 'Chirag Patel', 'chirag.patel@school.com', '12345', 'student');
+
+-- Step 2: Now insert all 160 students (linked to users by user_id)
+INSERT INTO students (id, user_id, roll_no, course_id, year) VALUES
+-- Class 1 (10 students)
+(1, 1, 'CLS1-2025-01', 1, 1),
+(2, 2, 'CLS1-2025-02', 1, 1),
+(3, 3, 'CLS1-2025-03', 1, 1),
+(4, 4, 'CLS1-2025-04', 1, 1),
+(5, 5, 'CLS1-2025-05', 1, 1),
+(6, 6, 'CLS1-2025-06', 1, 1),
+(7, 7, 'CLS1-2025-07', 1, 1),
+(8, 8, 'CLS1-2025-08', 1, 1),
+(9, 9, 'CLS1-2025-09', 1, 1),
+(10, 10, 'CLS1-2025-10', 1, 1),
+
+-- Class 2 (10 students)
+(11, 11, 'CLS2-2025-01', 2, 1),
+(12, 12, 'CLS2-2025-02', 2, 1),
+(13, 13, 'CLS2-2025-03', 2, 1),
+(14, 14, 'CLS2-2025-04', 2, 1),
+(15, 15, 'CLS2-2025-05', 2, 1),
+(16, 16, 'CLS2-2025-06', 2, 1),
+(17, 17, 'CLS2-2025-07', 2, 1),
+(18, 18, 'CLS2-2025-08', 2, 1),
+(19, 19, 'CLS2-2025-09', 2, 1),
+(20, 20, 'CLS2-2025-10', 2, 1),
+
+-- Class 3 (10 students)
+(21, 21, 'CLS3-2025-01', 3, 1),
+(22, 22, 'CLS3-2025-02', 3, 1),
+(23, 23, 'CLS3-2025-03', 3, 1),
+(24, 24, 'CLS3-2025-04', 3, 1),
+(25, 25, 'CLS3-2025-05', 3, 1),
+(26, 26, 'CLS3-2025-06', 3, 1),
+(27, 27, 'CLS3-2025-07', 3, 1),
+(28, 28, 'CLS3-2025-08', 3, 1),
+(29, 29, 'CLS3-2025-09', 3, 1),
+(30, 30, 'CLS3-2025-10', 3, 1),
+
+-- Class 4 (10 students)
+(31, 31, 'CLS4-2025-01', 4, 1),
+(32, 32, 'CLS4-2025-02', 4, 1),
+(33, 33, 'CLS4-2025-03', 4, 1),
+(34, 34, 'CLS4-2025-04', 4, 1),
+(35, 35, 'CLS4-2025-05', 4, 1),
+(36, 36, 'CLS4-2025-06', 4, 1),
+(37, 37, 'CLS4-2025-07', 4, 1),
+(38, 38, 'CLS4-2025-08', 4, 1),
+(39, 39, 'CLS4-2025-09', 4, 1),
+(40, 40, 'CLS4-2025-10', 4, 1),
+
+-- Class 5 (10 students)
+(41, 41, 'CLS5-2025-01', 5, 1),
+(42, 42, 'CLS5-2025-02', 5, 1),
+(43, 43, 'CLS5-2025-03', 5, 1),
+(44, 44, 'CLS5-2025-04', 5, 1),
+(45, 45, 'CLS5-2025-05', 5, 1),
+(46, 46, 'CLS5-2025-06', 5, 1),
+(47, 47, 'CLS5-2025-07', 5, 1),
+(48, 48, 'CLS5-2025-08', 5, 1),
+(49, 49, 'CLS5-2025-09', 5, 1),
+(50, 50, 'CLS5-2025-10', 5, 1),
+
+-- Class 6 (10 students)
+(51, 51, 'CLS6-2025-01', 6, 1),
+(52, 52, 'CLS6-2025-02', 6, 1),
+(53, 53, 'CLS6-2025-03', 6, 1),
+(54, 54, 'CLS6-2025-04', 6, 1),
+(55, 55, 'CLS6-2025-05', 6, 1),
+(56, 56, 'CLS6-2025-06', 6, 1),
+(57, 57, 'CLS6-2025-07', 6, 1),
+(58, 58, 'CLS6-2025-08', 6, 1),
+(59, 59, 'CLS6-2025-09', 6, 1),
+(60, 60, 'CLS6-2025-10', 6, 1),
+
+-- Class 7 (10 students)
+(61, 61, 'CLS7-2025-01', 7, 1),
+(62, 62, 'CLS7-2025-02', 7, 1),
+(63, 63, 'CLS7-2025-03', 7, 1),
+(64, 64, 'CLS7-2025-04', 7, 1),
+(65, 65, 'CLS7-2025-05', 7, 1),
+(66, 66, 'CLS7-2025-06', 7, 1),
+(67, 67, 'CLS7-2025-07', 7, 1),
+(68, 68, 'CLS7-2025-08', 7, 1),
+(69, 69, 'CLS7-2025-09', 7, 1),
+(70, 70, 'CLS7-2025-10', 7, 1),
+
+-- Class 8 (10 students)
+(71, 71, 'CLS8-2025-01', 8, 1),
+(72, 72, 'CLS8-2025-02', 8, 1),
+(73, 73, 'CLS8-2025-03', 8, 1),
+(74, 74, 'CLS8-2025-04', 8, 1),
+(75, 75, 'CLS8-2025-05', 8, 1),
+(76, 76, 'CLS8-2025-06', 8, 1),
+(77, 77, 'CLS8-2025-07', 8, 1),
+(78, 78, 'CLS8-2025-08', 8, 1),
+(79, 79, 'CLS8-2025-09', 8, 1),
+(80, 80, 'CLS8-2025-10', 8, 1),
+
+-- Class 9 (10 students)
+(81, 81, 'CLS9-2025-01', 9, 1),
+(82, 82, 'CLS9-2025-02', 9, 1),
+(83, 83, 'CLS9-2025-03', 9, 1),
+(84, 84, 'CLS9-2025-04', 9, 1),
+(85, 85, 'CLS9-2025-05', 9, 1),
+(86, 86, 'CLS9-2025-06', 9, 1),
+(87, 87, 'CLS9-2025-07', 9, 1),
+(88, 88, 'CLS9-2025-08', 9, 1),
+(89, 89, 'CLS9-2025-09', 9, 1),
+(90, 90, 'CLS9-2025-10', 9, 1),
+
+-- Class 10 (10 students)
+(91, 91, 'CLS10-2025-01', 10, 1),
+(92, 92, 'CLS10-2025-02', 10, 1),
+(93, 93, 'CLS10-2025-03', 10, 1),
+(94, 94, 'CLS10-2025-04', 10, 1),
+(95, 95, 'CLS10-2025-05', 10, 1),
+(96, 96, 'CLS10-2025-06', 10, 1),
+(97, 97, 'CLS10-2025-07', 10, 1),
+(98, 98, 'CLS10-2025-08', 10, 1),
+(99, 99, 'CLS10-2025-09', 10, 1),
+(100, 100, 'CLS10-2025-10', 10, 1),
+
+-- Class 11 Science (10 students)
+(101, 101, 'CLS11SCI-2025-01', 11, 1),
+(102, 102, 'CLS11SCI-2025-02', 11, 1),
+(103, 103, 'CLS11SCI-2025-03', 11, 1),
+(104, 104, 'CLS11SCI-2025-04', 11, 1),
+(105, 105, 'CLS11SCI-2025-05', 11, 1),
+(106, 106, 'CLS11SCI-2025-06', 11, 1),
+(107, 107, 'CLS11SCI-2025-07', 11, 1),
+(108, 108, 'CLS11SCI-2025-08', 11, 1),
+(109, 109, 'CLS11SCI-2025-09', 11, 1),
+(110, 110, 'CLS11SCI-2025-10', 11, 1),
+
+-- Class 11 Commerce (10 students)
+(111, 111, 'CLS11COM-2025-01', 12, 1),
+(112, 112, 'CLS11COM-2025-02', 12, 1),
+(113, 113, 'CLS11COM-2025-03', 12, 1),
+(114, 114, 'CLS11COM-2025-04', 12, 1),
+(115, 115, 'CLS11COM-2025-05', 12, 1),
+(116, 116, 'CLS11COM-2025-06', 12, 1),
+(117, 117, 'CLS11COM-2025-07', 12, 1),
+(118, 118, 'CLS11COM-2025-08', 12, 1),
+(119, 119, 'CLS11COM-2025-09', 12, 1),
+(120, 120, 'CLS11COM-2025-10', 12, 1),
+
+-- Class 11 Arts (10 students)
+(121, 121, 'CLS11ART-2025-01', 13, 1),
+(122, 122, 'CLS11ART-2025-02', 13, 1),
+(123, 123, 'CLS11ART-2025-03', 13, 1),
+(124, 124, 'CLS11ART-2025-04', 13, 1),
+(125, 125, 'CLS11ART-2025-05', 13, 1),
+(126, 126, 'CLS11ART-2025-06', 13, 1),
+(127, 127, 'CLS11ART-2025-07', 13, 1),
+(128, 128, 'CLS11ART-2025-08', 13, 1),
+(129, 129, 'CLS11ART-2025-09', 13, 1),
+(130, 130, 'CLS11ART-2025-10', 13, 1),
+
+-- Class 12 Science (10 students)
+(131, 131, 'CLS12SCI-2025-01', 14, 1),
+(132, 132, 'CLS12SCI-2025-02', 14, 1),
+(133, 133, 'CLS12SCI-2025-03', 14, 1),
+(134, 134, 'CLS12SCI-2025-04', 14, 1),
+(135, 135, 'CLS12SCI-2025-05', 14, 1),
+(136, 136, 'CLS12SCI-2025-06', 14, 1),
+(137, 137, 'CLS12SCI-2025-07', 14, 1),
+(138, 138, 'CLS12SCI-2025-08', 14, 1),
+(139, 139, 'CLS12SCI-2025-09', 14, 1),
+(140, 140, 'CLS12SCI-2025-10', 14, 1),
+
+-- Class 12 Commerce (10 students)
+(141, 141, 'CLS12COM-2025-01', 15, 1),
+(142, 142, 'CLS12COM-2025-02', 15, 1),
+(143, 143, 'CLS12COM-2025-03', 15, 1),
+(144, 144, 'CLS12COM-2025-04', 15, 1),
+(145, 145, 'CLS12COM-2025-05', 15, 1),
+(146, 146, 'CLS12COM-2025-06', 15, 1),
+(147, 147, 'CLS12COM-2025-07', 15, 1),
+(148, 148, 'CLS12COM-2025-08', 15, 1),
+(149, 149, 'CLS12COM-2025-09', 15, 1),
+(150, 150, 'CLS12COM-2025-10', 15, 1),
+
+-- Class 12 Arts (10 students)
+(151, 151, 'CLS12ART-2025-01', 16, 1),
+(152, 152, 'CLS12ART-2025-02', 16, 1),
+(153, 153, 'CLS12ART-2025-03', 16, 1),
+(154, 154, 'CLS12ART-2025-04', 16, 1),
+(155, 155, 'CLS12ART-2025-05', 16, 1),
+(156, 156, 'CLS12ART-2025-06', 16, 1),
+(157, 157, 'CLS12ART-2025-07', 16, 1),
+(158, 158, 'CLS12ART-2025-08', 16, 1),
+(159, 159, 'CLS12ART-2025-09', 16, 1),
+(160, 160, 'CLS12ART-2025-10', 16, 1);
+
+-- ============================================
+-- STEP 1: INSERT 80 PARENTS INTO USERS TABLE
+-- Parent IDs: 161-240 (each parent has 2 students)
+-- ============================================
+
+INSERT INTO users (id, name, email, password, role) VALUES
+-- Parents for Class 1 students (1-10)
+(161, 'Rajesh Sharma', 'rajesh.sharma@parent.com', '12345', 'parent'),
+(162, 'Sunita Patel', 'sunita.patel@parent.com', '12345', 'parent'),
+(163, 'Amit Gupta', 'amit.gupta@parent.com', '12345', 'parent'),
+(164, 'Kavita Singh', 'kavita.singh@parent.com', '12345', 'parent'),
+(165, 'Vijay Verma', 'vijay.verma@parent.com', '12345', 'parent'),
+
+-- Parents for Class 2 students (11-20)
+(166, 'Poonam Reddy', 'poonam.reddy@parent.com', '12345', 'parent'),
+(167, 'Mahesh Joshi', 'mahesh.joshi@parent.com', '12345', 'parent'),
+(168, 'Anita Kumar', 'anita.kumar@parent.com', '12345', 'parent'),
+(169, 'Suresh Mehta', 'suresh.mehta@parent.com', '12345', 'parent'),
+(170, 'Lata Iyer', 'lata.iyer@parent.com', '12345', 'parent'),
+
+-- Parents for Class 3 students (21-30)
+(171, 'Deepak Desai', 'deepak.desai@parent.com', '12345', 'parent'),
+(172, 'Shalini Bhatt', 'shalini.bhatt@parent.com', '12345', 'parent'),
+(173, 'Arvind Malhotra', 'arvind.malhotra@parent.com', '12345', 'parent'),
+(174, 'Geeta Nair', 'geeta.nair@parent.com', '12345', 'parent'),
+(175, 'Prakash Kapoor', 'prakash.kapoor@parent.com', '12345', 'parent'),
+
+-- Parents for Class 4 students (31-40)
+(176, 'Neelam Chatterjee', 'neelam.chatterjee@parent.com', '12345', 'parent'),
+(177, 'Mukesh Agarwal', 'mukesh.agarwal@parent.com', '12345', 'parent'),
+(178, 'Rekha Khanna', 'rekha.khanna@parent.com', '12345', 'parent'),
+(179, 'Ajay Saxena', 'ajay.saxena@parent.com', '12345', 'parent'),
+(180, 'Seema Pandey', 'seema.pandey@parent.com', '12345', 'parent'),
+
+-- Parents for Class 5 students (41-50)
+(181, 'Harish Tripathi', 'harish.tripathi@parent.com', '12345', 'parent'),
+(182, 'Savitri Menon', 'savitri.menon@parent.com', '12345', 'parent'),
+(183, 'Manoj Chawla', 'manoj.chawla@parent.com', '12345', 'parent'),
+(184, 'Kamla Sethi', 'kamla.sethi@parent.com', '12345', 'parent'),
+(185, 'Dinesh Bansal', 'dinesh.bansal@parent.com', '12345', 'parent'),
+
+-- Parents for Class 6 students (51-60)
+(186, 'Alka Mishra', 'alka.mishra@parent.com', '12345', 'parent'),
+(187, 'Rajiv Goel', 'rajiv.goel@parent.com', '12345', 'parent'),
+(188, 'Sarita Roy', 'sarita.roy@parent.com', '12345', 'parent'),
+(189, 'Vinod Tiwari', 'vinod.tiwari@parent.com', '12345', 'parent'),
+(190, 'Meena Sinha', 'meena.sinha@parent.com', '12345', 'parent'),
+
+-- Parents for Class 7 students (61-70)
+(191, 'Balram Das', 'balram.das@parent.com', '12345', 'parent'),
+(192, 'Sushma Yadav', 'sushma.yadav@parent.com', '12345', 'parent'),
+(193, 'Ramesh Chauhan', 'ramesh.chauhan@parent.com', '12345', 'parent'),
+(194, 'Kiran Dubey', 'kiran.dubey@parent.com', '12345', 'parent'),
+(195, 'Om Prakash Jain', 'omprakash.jain@parent.com', '12345', 'parent'),
+
+-- Parents for Class 8 students (71-80)
+(196, 'Anju Kulkarni', 'anju.kulkarni@parent.com', '12345', 'parent'),
+(197, 'Sanjay Deshmukh', 'sanjay.deshmukh@parent.com', '12345', 'parent'),
+(198, 'Radha Pillai', 'radha.pillai@parent.com', '12345', 'parent'),
+(199, 'Ashok Bose', 'ashok.bose@parent.com', '12345', 'parent'),
+(200, 'Kalpana Sharma', 'kalpana.sharma@parent.com', '12345', 'parent'),
+
+-- Parents for Class 9 students (81-90)
+(201, 'Naveen Kapoor', 'naveen.kapoor@parent.com', '12345', 'parent'),
+(202, 'Leela Agarwal', 'leela.agarwal@parent.com', '12345', 'parent'),
+(203, 'Sanjiv Nair', 'sanjiv.nair@parent.com', '12345', 'parent'),
+(204, 'Pushpa Verma', 'pushpa.verma@parent.com', '12345', 'parent'),
+(205, 'Anil Bansal', 'anil.bansal@parent.com', '12345', 'parent'),
+
+-- Parents for Class 10 students (91-100)
+(206, 'Sunita Sethi', 'sunita.sethi@parent.com', '12345', 'parent'),
+(207, 'Bhupendra Singh', 'bhupendra.singh@parent.com', '12345', 'parent'),
+(208, 'Renu Mehta', 'renu.mehta@parent.com', '12345', 'parent'),
+(209, 'Kailash Reddy', 'kailash.reddy@parent.com', '12345', 'parent'),
+(210, 'Meena Tripathi', 'meena.tripathi@parent.com', '12345', 'parent'),
+
+-- Parents for Class 11 Science students (101-110)
+(211, 'Rakesh Kumar', 'rakesh.kumar@parent.com', '12345', 'parent'),
+(212, 'Suman Gupta', 'suman.gupta@parent.com', '12345', 'parent'),
+(213, 'Pradeep Joshi', 'pradeep.joshi@parent.com', '12345', 'parent'),
+(214, 'Vandana Malhotra', 'vandana.malhotra@parent.com', '12345', 'parent'),
+(215, 'Mohan Das', 'mohan.das@parent.com', '12345', 'parent'),
+
+-- Parents for Class 11 Commerce students (111-120)
+(216, 'Asha Patel', 'asha.patel@parent.com', '12345', 'parent'),
+(217, 'Sunil Saxena', 'sunil.saxena@parent.com', '12345', 'parent'),
+(218, 'Nirmala Iyer', 'nirmala.iyer@parent.com', '12345', 'parent'),
+(219, 'Ramakant Rao', 'ramakant.rao@parent.com', '12345', 'parent'),
+(220, 'Usha Sharma', 'usha.sharma@parent.com', '12345', 'parent'),
+
+-- Parents for Class 11 Arts students (121-130)
+(221, 'Gopal Agarwal', 'gopal.agarwal@parent.com', '12345', 'parent'),
+(222, 'Lalita Menon', 'lalita.menon@parent.com', '12345', 'parent'),
+(223, 'Rajeev Kapoor', 'rajeev.kapoor@parent.com', '12345', 'parent'),
+(224, 'Sangeeta Jain', 'sangeeta.jain@parent.com', '12345', 'parent'),
+(225, 'Mahendra Verma', 'mahendra.verma@parent.com', '12345', 'parent'),
+
+-- Parents for Class 12 Science students (131-140)
+(226, 'Chitra Desai', 'chitra.desai@parent.com', '12345', 'parent'),
+(227, 'Dilip Kumar', 'dilip.kumar@parent.com', '12345', 'parent'),
+(228, 'Rashmi Bhatt', 'rashmi.bhatt@parent.com', '12345', 'parent'),
+(229, 'Yogesh Tiwari', 'yogesh.tiwari@parent.com', '12345', 'parent'),
+(230, 'Anupama Singh', 'anupama.singh@parent.com', '12345', 'parent'),
+
+-- Parents for Class 12 Commerce students (141-150)
+(231, 'Jagdish Choudhary', 'jagdish.choudhary@parent.com', '12345', 'parent'),
+(232, 'Urmila Reddy', 'urmila.reddy@parent.com', '12345', 'parent'),
+(233, 'Pawan Mishra', 'pawan.mishra@parent.com', '12345', 'parent'),
+(234, 'Shobha Nair', 'shobha.nair@parent.com', '12345', 'parent'),
+(235, 'Vinay Yadav', 'vinay.yadav@parent.com', '12345', 'parent'),
+
+-- Parents for Class 12 Arts students (151-160)
+(236, 'Anand Kulkarni', 'anand.kulkarni@parent.com', '12345', 'parent'),
+(237, 'Savita Joshi', 'savita.joshi@parent.com', '12345', 'parent'),
+(238, 'Ramesh Goel', 'ramesh.goel@parent.com', '12345', 'parent'),
+(239, 'Shanti Devi', 'shanti.devi@parent.com', '12345', 'parent'),
+(240, 'Hemant Saxena', 'hemant.saxena@parent.com', '12345', 'parent');
+
+
+-- ============================================
+-- STEP 2: LINK PARENTS TO STUDENTS IN PARENTS TABLE
+-- Each parent has 2 students (siblings)
+-- ============================================
+
+INSERT INTO parents (user_id, student_id, relation, phone, address) VALUES
+-- Parent 161 - Students 1 & 2 (Class 1)
+(161, 1, 'father', '9876543201', 'Sector 15, Delhi'),
+(161, 2, 'father', '9876543201', 'Sector 15, Delhi'),
+
+-- Parent 162 - Students 3 & 4 (Class 1)
+(162, 3, 'mother', '9876543202', 'Bandra, Mumbai'),
+(162, 4, 'mother', '9876543202', 'Bandra, Mumbai'),
+
+-- Parent 163 - Students 5 & 6 (Class 1)
+(163, 5, 'father', '9876543203', 'Navrangpura, Ahmedabad'),
+(163, 6, 'father', '9876543203', 'Navrangpura, Ahmedabad'),
+
+-- Parent 164 - Students 7 & 8 (Class 1)
+(164, 7, 'mother', '9876543204', 'Model Town, Chandigarh'),
+(164, 8, 'mother', '9876543204', 'Model Town, Chandigarh'),
+
+-- Parent 165 - Students 9 & 10 (Class 1)
+(165, 9, 'father', '9876543205', 'Malviya Nagar, Jaipur'),
+(165, 10, 'father', '9876543205', 'Malviya Nagar, Jaipur'),
+
+-- Parent 166 - Students 11 & 12 (Class 2)
+(166, 11, 'mother', '9876543206', 'Gomti Nagar, Lucknow'),
+(166, 12, 'mother', '9876543206', 'Gomti Nagar, Lucknow'),
+
+-- Parent 167 - Students 13 & 14 (Class 2)
+(167, 13, 'father', '9876543207', 'Banjara Hills, Hyderabad'),
+(167, 14, 'father', '9876543207', 'Banjara Hills, Hyderabad'),
+
+-- Parent 168 - Students 15 & 16 (Class 2)
+(168, 15, 'mother', '9876543208', 'Koregaon Park, Pune'),
+(168, 16, 'mother', '9876543208', 'Koregaon Park, Pune'),
+
+-- Parent 169 - Students 17 & 18 (Class 2)
+(169, 17, 'father', '9876543209', 'MP Nagar, Bhopal'),
+(169, 18, 'father', '9876543209', 'MP Nagar, Bhopal'),
+
+-- Parent 170 - Students 19 & 20 (Class 2)
+(170, 19, 'mother', '9876543210', 'Salt Lake, Kolkata'),
+(170, 20, 'mother', '9876543210', 'Salt Lake, Kolkata'),
+
+-- Parent 171 - Students 21 & 22 (Class 3)
+(171, 21, 'father', '9876543211', 'Civil Lines, Nagpur'),
+(171, 22, 'father', '9876543211', 'Civil Lines, Nagpur'),
+
+-- Parent 172 - Students 23 & 24 (Class 3)
+(172, 23, 'mother', '9876543212', 'Boring Road, Patna'),
+(172, 24, 'mother', '9876543212', 'Boring Road, Patna'),
+
+-- Parent 173 - Students 25 & 26 (Class 3)
+(173, 25, 'father', '9876543213', 'Adajan, Surat'),
+(173, 26, 'father', '9876543213', 'Adajan, Surat'),
+
+-- Parent 174 - Students 27 & 28 (Class 3)
+(174, 27, 'mother', '9876543214', 'Vijay Nagar, Indore'),
+(174, 28, 'mother', '9876543214', 'Vijay Nagar, Indore'),
+
+-- Parent 175 - Students 29 & 30 (Class 3)
+(175, 29, 'father', '9876543215', 'Swaroop Nagar, Kanpur'),
+(175, 30, 'father', '9876543215', 'Swaroop Nagar, Kanpur'),
+
+-- Parent 176 - Students 31 & 32 (Class 4)
+(176, 31, 'mother', '9876543216', 'RS Puram, Coimbatore'),
+(176, 32, 'mother', '9876543216', 'RS Puram, Coimbatore'),
+
+-- Parent 177 - Students 33 & 34 (Class 4)
+(177, 33, 'father', '9876543217', 'Alkapuri, Vadodara'),
+(177, 34, 'father', '9876543217', 'Alkapuri, Vadodara'),
+
+-- Parent 178 - Students 35 & 36 (Class 4)
+(178, 35, 'mother', '9876543218', 'Indirapuram, Ghaziabad'),
+(178, 36, 'mother', '9876543218', 'Indirapuram, Ghaziabad'),
+
+-- Parent 179 - Students 37 & 38 (Class 4)
+(179, 37, 'father', '9876543219', 'Sigra, Varanasi'),
+(179, 38, 'father', '9876543219', 'Sigra, Varanasi'),
+
+-- Parent 180 - Students 39 & 40 (Class 4)
+(180, 39, 'mother', '9876543220', 'Kalawad Road, Rajkot'),
+(180, 40, 'mother', '9876543220', 'Kalawad Road, Rajkot'),
+
+-- Parent 181 - Students 41 & 42 (Class 5)
+(181, 41, 'father', '9876543221', 'Lalpur, Ranchi'),
+(181, 42, 'father', '9876543221', 'Lalpur, Ranchi'),
+
+-- Parent 182 - Students 43 & 44 (Class 5)
+(182, 43, 'mother', '9876543222', 'Ranjit Avenue, Amritsar'),
+(182, 44, 'mother', '9876543222', 'Ranjit Avenue, Amritsar'),
+
+-- Parent 183 - Students 45 & 46 (Class 5)
+(183, 45, 'father', '9876543223', 'Shastri Nagar, Meerut'),
+(183, 46, 'father', '9876543223', 'Shastri Nagar, Meerut'),
+
+-- Parent 184 - Students 47 & 48 (Class 5)
+(184, 47, 'mother', '9876543224', 'Ghodbunder Road, Thane'),
+(184, 48, 'mother', '9876543224', 'Ghodbunder Road, Thane'),
+
+-- Parent 185 - Students 49 & 50 (Class 5)
+(185, 49, 'father', '9876543225', 'Khandagiri, Bhubaneswar'),
+(185, 50, 'father', '9876543225', 'Khandagiri, Bhubaneswar'),
+
+-- Parent 186 - Students 51 & 52 (Class 6)
+(186, 51, 'mother', '9876543226', 'Cidco, Aurangabad'),
+(186, 52, 'mother', '9876543226', 'Cidco, Aurangabad'),
+
+-- Parent 187 - Students 53 & 54 (Class 6)
+(187, 53, 'father', '9876543227', 'Bejai, Mangalore'),
+(187, 54, 'father', '9876543227', 'Bejai, Mangalore'),
+
+-- Parent 188 - Students 55 & 56 (Class 6)
+(188, 55, 'mother', '9876543228', 'Vijayanagar, Mysore'),
+(188, 56, 'mother', '9876543228', 'Vijayanagar, Mysore'),
+
+-- Parent 189 - Students 57 & 58 (Class 6)
+(189, 57, 'father', '9876543229', 'Thatipur, Gwalior'),
+(189, 58, 'father', '9876543229', 'Thatipur, Gwalior'),
+
+-- Parent 190 - Students 59 & 60 (Class 6)
+(190, 59, 'mother', '9876543230', 'Sector 62, Noida'),
+(190, 60, 'mother', '9876543230', 'Sector 62, Noida'),
+
+-- Parent 191 - Students 61 & 62 (Class 7)
+(191, 61, 'father', '9876543231', 'Napier Town, Jabalpur'),
+(191, 62, 'father', '9876543231', 'Napier Town, Jabalpur'),
+
+-- Parent 192 - Students 63 & 64 (Class 7)
+(192, 63, 'mother', '9876543232', 'Fateh Sagar, Udaipur'),
+(192, 64, 'mother', '9876543232', 'Fateh Sagar, Udaipur'),
+
+-- Parent 193 - Students 65 & 66 (Class 7)
+(193, 65, 'father', '9876543233', 'Dadabari, Kota'),
+(193, 66, 'father', '9876543233', 'Dadabari, Kota'),
+
+-- Parent 194 - Students 67 & 68 (Class 7)
+(194, 67, 'mother', '9876543234', 'Anna Nagar, Madurai'),
+(194, 68, 'mother', '9876543234', 'Anna Nagar, Madurai'),
+
+-- Parent 195 - Students 69 & 70 (Class 7)
+(195, 69, 'father', '9876543235', 'Tajganj, Agra'),
+(195, 70, 'father', '9876543235', 'Tajganj, Agra'),
+
+-- Parent 196 - Students 71 & 72 (Class 8)
+(196, 71, 'mother', '9876543236', 'Gangashahar, Bikaner'),
+(196, 72, 'mother', '9876543236', 'Gangashahar, Bikaner'),
+
+-- Parent 197 - Students 73 & 74 (Class 8)
+(197, 73, 'father', '9876543237', 'Rajpur Road, Dehradun'),
+(197, 74, 'father', '9876543237', 'Rajpur Road, Dehradun'),
+
+-- Parent 198 - Students 75 & 76 (Class 8)
+(198, 75, 'mother', '9876543238', 'Paltan Bazaar, Guwahati'),
+(198, 76, 'mother', '9876543238', 'Paltan Bazaar, Guwahati'),
+
+-- Parent 199 - Students 77 & 78 (Class 8)
+(199, 77, 'father', '9876543239', 'Sardarpura, Jodhpur'),
+(199, 78, 'father', '9876543239', 'Sardarpura, Jodhpur'),
+
+-- Parent 200 - Students 79 & 80 (Class 8)
+(200, 79, 'mother', '9876543240', 'Mall Road, Shimla'),
+(200, 80, 'mother', '9876543240', 'Mall Road, Shimla'),
+
+-- Parent 201 - Students 81 & 82 (Class 9)
+(201, 81, 'father', '9876543241', 'T Nagar, Chennai'),
+(201, 82, 'father', '9876543241', 'T Nagar, Chennai'),
+
+-- Parent 202 - Students 83 & 84 (Class 9)
+(202, 83, 'mother', '9876543242', 'Indiranagar, Bangalore'),
+(202, 84, 'mother', '9876543242', 'Indiranagar, Bangalore'),
+
+-- Parent 203 - Students 85 & 86 (Class 9)
+(203, 85, 'father', '9876543243', 'Vasant Vihar, Delhi'),
+(203, 86, 'father', '9876543243', 'Vasant Vihar, Delhi'),
+
+-- Parent 204 - Students 87 & 88 (Class 9)
+(204, 87, 'mother', '9876543244', 'Juhu, Mumbai'),
+(204, 88, 'mother', '9876543244', 'Juhu, Mumbai'),
+
+-- Parent 205 - Students 89 & 90 (Class 9)
+(205, 89, 'father', '9876543245', 'Jubilee Hills, Hyderabad'),
+(205, 90, 'father', '9876543245', 'Jubilee Hills, Hyderabad'),
+
+-- Parent 206 - Students 91 & 92 (Class 10)
+(206, 91, 'mother', '9876543246', 'C Scheme, Jaipur'),
+(206, 92, 'mother', '9876543246', 'C Scheme, Jaipur'),
+
+-- Parent 207 - Students 93 & 94 (Class 10)
+(207, 93, 'father', '9876543247', 'Kalyani Nagar, Pune'),
+(207, 94, 'father', '9876543247', 'Kalyani Nagar, Pune'),
+
+-- Parent 208 - Students 95 & 96 (Class 10)
+(208, 95, 'mother', '9876543248', 'Park Street, Kolkata'),
+(208, 96, 'mother', '9876543248', 'Park Street, Kolkata'),
+
+-- Parent 209 - Students 97 & 98 (Class 10)
+(209, 97, 'father', '9876543249', 'Hazratganj, Lucknow'),
+(209, 98, 'father', '9876543249', 'Hazratganj, Lucknow'),
+
+-- Parent 210 - Students 99 & 100 (Class 10)
+(210, 99, 'mother', '9876543250', 'Vesu, Surat'),
+(210, 100, 'mother', '9876543250', 'Vesu, Surat'),
+
+-- Parent 211 - Students 101 & 102 (Class 11 Science)
+(211, 101, 'father', '9876543251', 'Rohini, Delhi'),
+(211, 102, 'father', '9876543251', 'Rohini, Delhi'),
+
+-- Parent 212 - Students 103 & 104 (Class 11 Science)
+(212, 103, 'mother', '9876543252', 'Andheri, Mumbai'),
+(212, 104, 'mother', '9876543252', 'Andheri, Mumbai'),
+
+-- Parent 213 - Students 105 & 106 (Class 11 Science)
+(213, 105, 'father', '9876543253', 'Whitefield, Bangalore'),
+(213, 106, 'father', '9876543253', 'Whitefield, Bangalore'),
+
+-- Parent 214 - Students 107 & 108 (Class 11 Science)
+(214, 107, 'mother', '9876543254', 'Madhapur, Hyderabad'),
+(214, 108, 'mother', '9876543254', 'Madhapur, Hyderabad'),
+
+-- Parent 215 - Students 109 & 110 (Class 11 Science)
+(215, 109, 'father', '9876543255', 'Adyar, Chennai'),
+(215, 110, 'father', '9876543255', 'Adyar, Chennai'),
+
+-- Parent 216 - Students 111 & 112 (Class 11 Commerce)
+(216, 111, 'mother', '9876543256', 'Satellite, Ahmedabad'),
+(216, 112, 'mother', '9876543256', 'Satellite, Ahmedabad'),
+
+-- Parent 217 - Students 113 & 114 (Class 11 Commerce)
+(217, 113, 'father', '9876543257', 'Aundh, Pune'),
+(217, 114, 'father', '9876543257', 'Aundh, Pune'),
+
+-- Parent 218 - Students 115 & 116 (Class 11 Commerce)
+(218, 115, 'mother', '9876543258', 'New Alipore, Kolkata'),
+(218, 116, 'mother', '9876543258', 'New Alipore, Kolkata'),
+
+-- Parent 219 - Students 117 & 118 (Class 11 Commerce)
+(219, 117, 'father', '9876543259', 'Vaishali Nagar, Jaipur'),
+(219, 118, 'father', '9876543259', 'Vaishali Nagar, Jaipur'),
+
+-- Parent 220 - Students 119 & 120 (Class 11 Commerce)
+(220, 119, 'mother', '9876543260', 'Aliganj, Lucknow'),
+(220, 120, 'mother', '9876543260', 'Aliganj, Lucknow'),
+
+-- Parent 221 - Students 121 & 122 (Class 11 Arts)
+(221, 121, 'father', '9876543261', 'Kothrud, Pune'),
+(221, 122, 'father', '9876543261', 'Kothrud, Pune'),
+
+-- Parent 222 - Students 123 & 124 (Class 11 Arts)
+(222, 123, 'mother', '9876543262', 'Ballygunge, Kolkata'),
+(222, 124, 'mother', '9876543262', 'Ballygunge, Kolkata'),
+
+-- Parent 223 - Students 125 & 126 (Class 11 Arts)
+(223, 125, 'father', '9876543263', 'Dwarka, Delhi'),
+(223, 126, 'father', '9876543263', 'Dwarka, Delhi'),
+
+-- Parent 224 - Students 127 & 128 (Class 11 Arts)
+(224, 127, 'mother', '9876543264', 'Powai, Mumbai'),
+(224, 128, 'mother', '9876543264', 'Powai, Mumbai'),
+
+-- Parent 225 - Students 129 & 130 (Class 11 Arts)
+(225, 129, 'father', '9876543265', 'Kondapur, Hyderabad'),
+(225, 130, 'father', '9876543265', 'Kondapur, Hyderabad'),
+
+-- Parent 226 - Students 131 & 132 (Class 12 Science)
+(226, 131, 'mother', '9876543266', 'Pitampura, Delhi'),
+(226, 132, 'mother', '9876543266', 'Pitampura, Delhi'),
+
+-- Parent 227 - Students 133 & 134 (Class 12 Science)
+(227, 133, 'father', '9876543267', 'Khar, Mumbai'),
+(227, 134, 'father', '9876543267', 'Khar, Mumbai'),
+
+-- Parent 228 - Students 135 & 136 (Class 12 Science)
+(228, 135, 'mother', '9876543268', 'Jayanagar, Bangalore'),
+(228, 136, 'mother', '9876543268', 'Jayanagar, Bangalore'),
+
+-- Parent 229 - Students 137 & 138 (Class 12 Science)
+(229, 137, 'father', '9876543269', 'Gachibowli, Hyderabad'),
+(229, 138, 'father', '9876543269', 'Gachibowli, Hyderabad'),
+
+-- Parent 230 - Students 139 & 140 (Class 12 Science)
+(230, 139, 'mother', '9876543270', 'Velachery, Chennai'),
+(230, 140, 'mother', '9876543270', 'Velachery, Chennai'),
+
+-- Parent 231 - Students 141 & 142 (Class 12 Commerce)
+(231, 141, 'father', '9876543271', 'Mayur Vihar, Delhi'),
+(231, 142, 'father', '9876543271', 'Mayur Vihar, Delhi'),
+
+-- Parent 232 - Students 143 & 144 (Class 12 Commerce)
+(232, 143, 'mother', '9876543272', 'Vile Parle, Mumbai'),
+(232, 144, 'mother', '9876543272', 'Vile Parle, Mumbai'),
+
+-- Parent 233 - Students 145 & 146 (Class 12 Commerce)
+(233, 145, 'father', '9876543273', 'Marathahalli, Bangalore'),
+(233, 146, 'father', '9876543273', 'Marathahalli, Bangalore'),
+
+-- Parent 234 - Students 147 & 148 (Class 12 Commerce)
+(234, 147, 'mother', '9876543274', 'Kukatpally, Hyderabad'),
+(234, 148, 'mother', '9876543274', 'Kukatpally, Hyderabad'),
+
+-- Parent 235 - Students 149 & 150 (Class 12 Commerce)
+(235, 149, 'father', '9876543275', 'Nungambakkam, Chennai'),
+(235, 150, 'father', '9876543275', 'Nungambakkam, Chennai'),
+
+-- Parent 236 - Students 151 & 152 (Class 12 Arts)
+(236, 151, 'mother', '9876543276', 'Uttam Nagar, Delhi'),
+(236, 152, 'mother', '9876543276', 'Uttam Nagar, Delhi'),
+
+-- Parent 237 - Students 153 & 154 (Class 12 Arts)
+(237, 153, 'father', '9876543277', 'Malad, Mumbai'),
+(237, 154, 'father', '9876543277', 'Malad, Mumbai'),
+
+-- Parent 238 - Students 155 & 156 (Class 12 Arts)
+(238, 155, 'mother', '9876543278', 'Rajajinagar, Bangalore'),
+(238, 156, 'mother', '9876543278', 'Rajajinagar, Bangalore'),
+
+-- Parent 239 - Students 157 & 158 (Class 12 Arts)
+(239, 157, 'father', '9876543279', 'Ameerpet, Hyderabad'),
+(239, 158, 'father', '9876543279', 'Ameerpet, Hyderabad'),
+
+-- Parent 240 - Students 159 & 160 (Class 12 Arts)
+(240, 159, 'mother', '9876543280', 'Besant Nagar, Chennai'),
+(240, 160, 'mother', '9876543280', 'Besant Nagar, Chennai');
+
+
+INSERT INTO fees (student_id, course_id, amount, due_date, status, payment_date)
+SELECT 
+    s.id AS student_id,
+    s.course_id,
+    CASE c.course_name
+        WHEN 'Class 1' THEN 6000
+        WHEN 'Class 2' THEN 6000
+        WHEN 'Class 3' THEN 6000
+        WHEN 'Class 4' THEN 7200
+        WHEN 'Class 5' THEN 7200
+        WHEN 'Class 6' THEN 12000
+        WHEN 'Class 7' THEN 12000
+        WHEN 'Class 8' THEN 12000
+        WHEN 'Class 9' THEN 12000
+        WHEN 'Class 10' THEN 25200
+        WHEN 'Class 11 - Science' THEN 21000
+        WHEN 'Class 11 - Commerce' THEN 21000
+        WHEN 'Class 11 - Arts' THEN 21000
+        WHEN 'Class 12 - Science' THEN 21000
+        WHEN 'Class 12 - Commerce' THEN 21000
+        WHEN 'Class 12 - Arts' THEN 21000
+        ELSE 0
+    END AS amount,
+    '2025-06-01' AS due_date,
+    'unpaid' AS status,
+    NULL AS payment_date
+FROM students s
+JOIN courses c ON s.course_id = c.id;
+
+
+
+ 
+ UPDATE users
+SET password = '12345678'
+WHERE password = '12345';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+-- Drop existing trigger if any
+DROP TRIGGER IF EXISTS after_student_insert;
+
+-- Create the trigger
+DELIMITER $$
+
+CREATE TRIGGER after_student_insert
+AFTER INSERT ON students
+FOR EACH ROW
+BEGIN
+    INSERT INTO fees (student_id, course_id, amount, due_date, status, payment_date)
+    SELECT 
+        NEW.id AS student_id,
+        NEW.course_id,
+        CASE c.course_name
+            WHEN 'Class 1' THEN 6000
+            WHEN 'Class 2' THEN 6000
+            WHEN 'Class 3' THEN 6000
+            WHEN 'Class 4' THEN 7200
+            WHEN 'Class 5' THEN 7200
+            WHEN 'Class 6' THEN 12000
+            WHEN 'Class 7' THEN 12000
+            WHEN 'Class 8' THEN 12000
+            WHEN 'Class 9' THEN 12000
+            WHEN 'Class 10' THEN 25200
+            WHEN 'Class 11 - Science' THEN 21000
+            WHEN 'Class 11 - Commerce' THEN 21000
+            WHEN 'Class 11 - Arts' THEN 21000
+            WHEN 'Class 12 - Science' THEN 21000
+            WHEN 'Class 12 - Commerce' THEN 21000
+            WHEN 'Class 12 - Arts' THEN 21000
+            ELSE 0
+        END AS amount,
+        '2025-06-01' AS due_date,
+        'unpaid' AS status,
+        NULL AS payment_date
+    FROM courses c 
+    WHERE c.id = NEW.course_id;
+END$$
